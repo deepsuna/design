@@ -1,5 +1,5 @@
 /* Wattfin — 디자인 토큰 (Format: Homepage)
- * 피그마 기준 v1.0 · 261112 (2026.11.12) — 딥리뉴통합디자인가이드 표지 버전
+ * 피그마 기준 v1.0 · 261118 (2026.11.18) — 딥리뉴통합디자인가이드 표지 버전
  * 자동 생성: design/design-system/build.mjs ← design/design-system/tokens.json (피그마 변수 원본)
  * 직접 고치지 말고 피그마 값을 바꾼 뒤 tokens.json 을 갱신하고 build.mjs 를 다시 실행하세요. */
 
@@ -183,6 +183,7 @@
   --brand-text-on-card-tertiary-dark: var(--gray-500);
   --brand-border-card-dark: var(--gray-175);
   --brand-gnb-dark: var(--navy-900);
+  --brand-muted-dark: var(--blue-100);
   --radius-none: var(--radius-0);
   --radius-xs: var(--radius-4);
   --radius-sm: var(--radius-8);
@@ -326,6 +327,7 @@
   --color-bg-card: var(--white);
   --color-bg-card-subtle: var(--gray-50);
   --color-bg-gnb: var(--white);
+  --color-bg-brand-muted: var(--blue-100);
   --color-border-default: var(--gray-175);
   --color-border-strong: var(--gray-300);
   --color-border-brand: var(--brand-primary);
@@ -342,6 +344,7 @@
   --color-shadow-md: var(--black-alpha-10);
   --color-shadow-lg-key: var(--black-alpha-08);
   --color-shadow-lg-ambient: var(--black-alpha-04);
+  --color-shadow-text-on-photo: var(--black-alpha-60);
   --color-exception-kakao-bg: var(--exception-kakao-yellow);
   --color-exception-kakao-text: var(--exception-kakao-black);
   --color-exception-google-bg: var(--exception-google-white);
@@ -384,6 +387,7 @@
   --color-bg-card: var(--brand-card-dark);
   --color-bg-card-subtle: var(--brand-card-subtle-dark);
   --color-bg-gnb: var(--brand-gnb-dark);
+  --color-bg-brand-muted: var(--brand-muted-dark);
   --color-border-default: var(--gray-800);
   --color-border-strong: var(--gray-500);
   --color-border-brand: var(--blue-400);
@@ -400,6 +404,7 @@
   --color-shadow-md: var(--black-alpha-00);
   --color-shadow-lg-key: var(--black-alpha-00);
   --color-shadow-lg-ambient: var(--black-alpha-00);
+  --color-shadow-text-on-photo: var(--black-alpha-60);
   --color-exception-kakao-bg: var(--exception-kakao-yellow);
   --color-exception-kakao-text: var(--exception-kakao-black);
   --color-exception-google-bg: var(--exception-google-white);
@@ -443,6 +448,7 @@
     --color-bg-card: var(--brand-card-dark);
     --color-bg-card-subtle: var(--brand-card-subtle-dark);
     --color-bg-gnb: var(--brand-gnb-dark);
+    --color-bg-brand-muted: var(--brand-muted-dark);
     --color-border-default: var(--gray-800);
     --color-border-strong: var(--gray-500);
     --color-border-brand: var(--blue-400);
@@ -459,6 +465,7 @@
     --color-shadow-md: var(--black-alpha-00);
     --color-shadow-lg-key: var(--black-alpha-00);
     --color-shadow-lg-ambient: var(--black-alpha-00);
+    --color-shadow-text-on-photo: var(--black-alpha-60);
     --color-exception-kakao-bg: var(--exception-kakao-yellow);
     --color-exception-kakao-text: var(--exception-kakao-black);
     --color-exception-google-bg: var(--exception-google-white);
@@ -621,3 +628,4 @@
 .shadow-sm { box-shadow: 0 1px 4px 0 var(--color-shadow-sm); border: 1px solid var(--color-border-elevation); }
 .shadow-md { box-shadow: 0 4px 12px 0 var(--color-shadow-md); border: 1px solid var(--color-border-elevation); }
 .shadow-lg { box-shadow: 0 8px 24px 0 var(--color-shadow-lg-key), 0 2px 6px 0 var(--color-shadow-lg-ambient); border: 1px solid var(--color-border-elevation); }
+.shadow-text-on-photo { text-shadow: 0 1px 2px var(--color-shadow-text-on-photo); }

@@ -1,5 +1,5 @@
 /* Components — 피그마 "3 Component" 와 1:1. 역할 토큰(var(--…))만 쓴다. 색·px 직접 입력 금지. 손으로 관리하는 파일.
- * 피그마 기준 v1.0 · 261112 (2026.11.12) — 딥리뉴통합디자인가이드 표지 버전 (build.mjs 가 자동으로 적음)
+ * 피그마 기준 v1.0 · 261118 (2026.11.18) — 딥리뉴통합디자인가이드 표지 버전 (build.mjs 가 자동으로 적음)
  * 셸·띠·브레이크포인트는 layout.css, 모션은 motion.css.
  * 우선순위(사이트 사용 빈도): 버튼 → 카드 → 입력창·폼 → 콜아웃 → 표 → 배지·칩 */
 
@@ -63,6 +63,24 @@
 }
 .card--outlined { border-color: var(--color-border-default); box-shadow: none; }
 .card--subtle { background: var(--color-bg-subtle); border-color: transparent; }
+/* 색 면 카드 (2026-12-01 · 12-02 수정): 흰 배경 위에 놓인 색 면 카드 — 회색 면(.card--subtle) · 연한 파란 면(.card--brand-subtle) — 는 그림자 없음. 면 색만으로 바탕과 구분된다.
+ *   (전 12-01: 둘 다 shadow/sm 유지) 같은 묶음 안에서 한쪽만 그림자가 있으면 안 된다는 원칙은 그대로 — 이제 둘 다 없음. 예: 솔라리스 파트너 페이지 '업무 범위'의 회색 카드 줄 · 파란 카드 줄 */
+.card--subtle, .card--brand-subtle { box-shadow: none; }
+.card--brand-subtle { background: var(--color-bg-brand-subtle); border-color: transparent; }
+/* 회색 배경 위 카드 (피그마 Card Section=Gray · 2026-12-01): 회색 구역(.wf-section--subtle) 안, 또는 다른 회색 면 위라면 .card--on-gray.
+ *   흰 면(bg/card) · 그림자 없음 — Subtle 카드도 흰 면이 된다.
+ *   다크: 회색 구역(bg/subtle = gray/800)과 카드 면 · border/elevation 이 같은 색이라 카드가 묻힌다 → 테두리만 border/card 로 보이게 */
+.wf-section--subtle .card, .card--on-gray { background: var(--color-bg-card); box-shadow: none; }
+[data-theme="dark"] .wf-section--subtle .card, [data-theme="dark"] .card--on-gray { border-color: var(--color-border-card); }
+/* 연한 파란 배경 위 카드 (2026-12-01): 파란 구역(.wf-section--brand = bg/brand-subtle) 안, 또는 다른 연한 파란 면 위라면 .card--on-brand.
+ *   흰 면(bg/card) · 그림자 shadow/sm 유지 — 회색 구역과 달리 그림자를 남긴다(연한 파랑과 흰 면의 경계가 약해서). Subtle 카드도 흰 면이 된다.
+ *   다크: 그림자 색이 투명해지므로 회색 구역과 같이 테두리를 border/card 로 */
+.wf-section--brand .card, .card--on-brand { background: var(--color-bg-card); box-shadow: 0 1px 4px 0 var(--color-shadow-sm); }
+[data-theme="dark"] .wf-section--brand .card, [data-theme="dark"] .card--on-brand { border-color: var(--color-border-card); }
+/* 강조 카드 (피그마 Card Variant=Emphasis · 2026-12-01): 회색 바탕 위에서 카드 한 묶음을 눈에 띄게 — 면 bg/brand-muted(라이트 blue/100 · 회색과 대비 1.19) · 그림자 · 테두리 없음.
+ *   연한 파랑(.card--brand-subtle · bg/brand-subtle)은 회색과 밝기가 같아(대비 1.01) 회색 위에서는 묻힌다. 회색 구역(.wf-section--subtle) 안에서도 흰 면으로 바뀌지 않는다.
+ *   다크는 브랜드별 값(brand/muted-dark): 솔라리스 navy/900 · 딥리뉴어블스 navy/500 · 왓핀 blue/100(다크에서도 밝은 카드) */
+.card.card--emphasis, .wf-section--subtle .card.card--emphasis, .wf-section--brand .card.card--emphasis { background: var(--color-bg-brand-muted); border-color: transparent; box-shadow: none; }
 .card--kpi .card__value { font-size: var(--font-size-heading-2); line-height: var(--font-line-height-heading-2); font-weight: var(--font-weight-bold); color: var(--color-text-strong); }
 .card--kpi .card__delta-up { color: var(--color-text-success); }
 .card--kpi .card__delta-down { color: var(--color-text-error); }
@@ -93,6 +111,7 @@ input.input:read-only:not(:disabled), textarea.input:read-only:not(:disabled) { 
 textarea.input { height: auto; min-height: 180px; padding-block: var(--spacing-md); resize: vertical; }   /* 피그마 TextArea: 입력 상자 높이 180 · 위아래 16 · 좌우 12 (2026-11-03) */
 .field__help { font-size: var(--font-size-label-2); line-height: var(--font-line-height-label-2); color: var(--color-text-tertiary); }
 .field__help--error { color: var(--color-text-error); }
+.field > .field__help { margin: 0; }   /* 도움말을 <p> 로 써도 입력칸↔도움말 8(spacing/xs) 그대로 — 브라우저 기본 문단 여백(위아래 1em)이 간격에 더해져 21 로 벌어지던 것을 막는다 (2026-11-27) */
 .check { display: inline-flex; align-items: center; gap: var(--spacing-xs); font-size: var(--font-size-label-1); line-height: var(--font-line-height-label-1); color: var(--color-text-primary); cursor: pointer; }
 .check input { width: 20px; height: 20px; accent-color: var(--color-brand-action); border-radius: var(--radius-control-small); }
 .check input[type="radio"] { appearance: none; margin: 0; border-radius: var(--radius-pill); border: 1px solid var(--color-border-strong); background: var(--color-bg-default); transition: border var(--motion-fast); }
@@ -112,13 +131,39 @@ textarea.input { height: auto; min-height: 180px; padding-block: var(--spacing-m
 .callout--point { background: var(--color-brand-accent); color: var(--color-text-on-point); }
 .callout__title { font-weight: var(--font-weight-bold); display: block; margin-bottom: var(--spacing-xxs); }
 
-/* ---------- 표 ---------- */
-.table { width: 100%; border-collapse: collapse; font-size: var(--font-size-body-2); line-height: var(--font-line-height-body-2); }
-.table th { text-align: left; font-weight: var(--font-weight-bold); color: var(--color-text-on-brand); background: var(--color-bg-brand); padding: var(--spacing-sm) var(--spacing-md); }
-.table td { padding: var(--spacing-sm) var(--spacing-md); border-bottom: 1px solid var(--color-border-default); color: var(--color-text-primary); }
-.table--subtle th { background: var(--color-bg-subtle); color: var(--color-text-secondary); }
-.table tbody tr:hover td { background: var(--color-bg-subtle); }
-.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+/* ---------- 표 (피그마 3. Component › Table · Table/Cell) (2026-12-01) ----------
+ *   .table-wrap > .table. 바깥 테두리 · 칸 선 1px · radius/card. 칸 글은 한 줄(피그마 칸처럼) — 넘치면 .table-wrap 안에서 가로 스크롤.
+ *   선 두 가지(피그마 Border · 2026-12-01): 기본 = Strong(border/strong · 구획을 또렷하게), .table-wrap--border-default = Default(border/default · 배경과 충분히 구분돼 선을 약하게). 바깥 테두리와 칸 선에 같은 값.
+ *   머리칸 thead th (Head): heading-6/Bold · text/strong · bg/subtle · 가운데.
+ *   행 이름 tbody th[scope=row] (Label): body-2/Medium · text/strong · 왼쪽.
+ *   값 td (Body): body-1/Medium · text/strong · 가운데. 칸 여백 위아래 md · 좌우 lg. 행 사이 · 칸 사이 모두 고른 선 1px.
+ *   활성 열: 그 열의 칸마다 .is-active → bg/brand-subtle + 열 전체에 border/brand 2px 테두리(칸 선 위에 덮음). 머리칸 글자는 그대로 text/strong.
+ *   비활성 줄: tr.is-disabled → 글자 text/disabled, 안의 버튼은 disabled.
+ *   수정 칸: td > .table__action = 글 + .btn.btn--secondary.btn--xs "수정"(피그마 Button Ghost · Size=S), 간격 xs.
+ *   (전: 머리칸 파란 면 · 흰 글자 · 왼쪽 정렬, 줄 사이 선만, .table--subtle · 줄 hover) */
+.table-wrap { --table-border: var(--color-border-strong); overflow-x: auto; border-radius: var(--radius-card); background: var(--color-bg-default); }   /* 바깥 테두리는 .table 에 (피그마 Table border 선이 칸 위 · 강조 열 선 아래 — 강조 열 파란 선이 바깥 테두리까지 덮음, 2026-12-01) */
+.table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--table-border, var(--color-border-strong)); border-radius: var(--radius-card); color: var(--color-text-strong); font-size: var(--font-size-body-1); line-height: var(--font-line-height-body-1); font-weight: var(--font-weight-medium); }
+.table th, .table td { padding: var(--spacing-md) var(--spacing-lg); text-align: center; vertical-align: middle; white-space: nowrap; border-top: 1px solid var(--table-border, var(--color-border-strong)); border-left: 1px solid var(--table-border, var(--color-border-strong)); }
+.table-wrap--border-default { --table-border: var(--color-border-default); }
+.table tr > :first-child { border-left: 0; }
+.table > :first-child > tr:first-child > * { border-top: 0; }
+.table thead th { background: var(--color-bg-subtle); font-size: var(--font-size-heading-6); line-height: var(--font-line-height-heading-6); font-weight: var(--font-weight-bold); }
+.table tbody th { text-align: left; font-size: var(--font-size-body-2); line-height: var(--font-line-height-body-2); font-weight: var(--font-weight-medium); }
+.table .is-active { position: relative; background: var(--color-bg-brand-subtle); }
+.table .is-active::after { content: ""; position: absolute; inset: -1px -1px 0 -2px; border-inline: 2px solid var(--color-border-brand); pointer-events: none; }   /* 왼쪽 · 오른쪽 칸 선을 덮도록 1px씩 밖으로 */
+.table tr > .is-active:first-child::after { left: -1px; }   /* 표 바깥 테두리까지 덮음 */
+.table tr > .is-active:last-child::after { right: -1px; }
+.table > :first-child > tr:first-child > .is-active::after { top: -1px; border-top: 2px solid var(--color-border-brand); }
+.table > :last-child > tr:last-child > .is-active::after { bottom: -1px; border-bottom: 2px solid var(--color-border-brand); }
+/* 활성 열이 표의 오른쪽 끝 · 왼쪽 끝이면 강조 선의 바깥 모서리를 표 둥글기에 맞춘다 (2026-12-01) — 네모난 선이 .table-wrap 의 둥근 모서리에 잘려 가늘어 보였다. 강조 선이 바깥 테두리까지 덮으므로 표 둥글기 그대로 */
+.table > :first-child > tr:first-child > .is-active:last-child::after { border-top-right-radius: var(--radius-card); }
+.table > :last-child > tr:last-child > .is-active:last-child::after { border-bottom-right-radius: var(--radius-card); }
+.table > :first-child > tr:first-child > .is-active:first-child::after { border-top-left-radius: var(--radius-card); }
+.table > :last-child > tr:last-child > .is-active:first-child::after { border-bottom-left-radius: var(--radius-card); }
+.table thead th.is-active { background: var(--color-bg-brand-muted); }   /* 활성 열 머리칸은 한 단계 진한 파랑 bg/brand-muted(blue/100) — 값 칸은 bg/brand-subtle (피그마 Table/Cell Head · Active, 2026-12-01) */
+.table tr.is-disabled > * { color: var(--color-text-disabled); }
+.table__action { display: inline-flex; align-items: center; gap: var(--spacing-xs); }
+.table .num { font-variant-numeric: tabular-nums; }
 
 /* ---------- 배지 · 칩 ---------- */
 .badge { display: inline-flex; align-items: center; height: 25px; padding-inline: var(--spacing-xs); border-radius: var(--radius-pill); font-size: var(--font-size-caption-1); line-height: 1; font-weight: var(--font-weight-bold); }
@@ -182,6 +227,21 @@ textarea.input { height: auto; min-height: 180px; padding-block: var(--spacing-m
 .input-group:focus-within { border-color: var(--color-border-brand); }
 .input-group > .input { flex: 1 1 auto; min-width: 0; height: auto; padding: 0; border: 0; border-radius: 0; background: transparent; }
 .input-group > .btn { flex: none; }
+/* ---------- 파일 첨부 (피그마 Input/File · Input/File/Item) (2026-11-27) ----------
+ *   입력칸 없이 '파일 첨부' 버튼만: .file-attach > .btn.btn--secondary.btn--md (피그마 Button Ghost · Size=40). 끌어다 놓기 중이면 .is-drag.
+ *   그 아래 도움말(안내 · 오류). 고른 파일은 .field 안 도움말 아래 .file-list 로 쌓는다 (최대 5개).
+ *   한 줄 = 선 · 바탕 없이 회색 글씨: 이름(label-1 · text/secondary, 넘치면 …) · 크기(label-2 · text/tertiary) · 삭제(.btn--text.btn--underline).
+ *   양끝맞춤: 좌우 여백 0 — 이름은 입력칸 왼쪽 끝, 삭제는 오른쪽 끝에 맞춘다. 위아래 4(spacing/xxs), 칸 사이 16(spacing/md).
+ *   이름이 길면 한 줄에서 … 로 줄인다 (크기 · 삭제는 줄지 않음). 입력칸 값도 넘치면 … . */
+.file-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }   /* minmax(0,1fr): 긴 파일 이름이 칸(폼) 폭을 밀어내지 않고 … 로 줄게 */
+.file-list__item { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); padding: var(--spacing-xxs) 0; }
+.file-list__item > .btn { flex: none; }
+.file-attach { display: flex; }
+.file-attach.is-drag > .btn { background: var(--color-bg-brand-subtle); }   /* 파일을 끌고 버튼 위에 올렸을 때 */
+.file-list__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--font-size-label-1); line-height: var(--font-line-height-label-1); color: var(--color-text-secondary); }
+.file-list__size { flex: none; font-size: var(--font-size-label-2); line-height: var(--font-line-height-label-2); color: var(--color-text-tertiary); }
+/* 밑줄 텍스트 버튼 (피그마 Button Variant=Text · Icon=Off, Input/File/Item 의 '삭제') */
+.btn--underline { text-decoration: underline; text-underline-offset: 2px; }
 /* ---------- 단위가 바깥에 붙는 입력창 (피그마 Input/Inner State=Placeholder_Outerword) — 입력창 오른쪽 16 띄워 단위 글자(예: 평) (2026-11-03) ---------- */
 .input-unit { display: flex; align-items: center; gap: var(--spacing-md); }
 .input-unit > .input { flex: 1 1 auto; min-width: 0; }
@@ -210,6 +270,9 @@ textarea.input { height: auto; min-height: 180px; padding-block: var(--spacing-m
     .input--select::picker(select) {
       width: anchor-size(width); min-width: 0; margin: 0; padding: 1px 0;
       border: 1px solid var(--color-text-placeholder); border-radius: var(--radius-control); background: var(--color-bg-default); box-shadow: none;
+      /* 2026-11-27: 아래에 자리가 있으면 항상 입력칸 아래로 연다(피그마 State=Open). 브라우저 기본값은 '더 넓은 쪽'이라 칸이 화면 아래쪽에 있으면 위로 열렸다 — 아래에 안 들어갈 때만 위로.
+         6줄을 넘으면 목록 안에서 스크롤 — 항목이 많은 목록이 화면 맨 위(GNB)까지 덮지 않게. 한 줄 = 위아래 17 + 줄높이(label-1), 위아래 여백 1 + 1 */
+      position-try-order: normal; max-block-size: calc((17px * 2 + var(--font-line-height-label-1)) * 6 + 2px);
     }
     .input--select option { padding: 17px var(--spacing-sm); font-size: var(--font-size-input); line-height: var(--font-line-height-label-1); color: var(--color-text-strong); white-space: normal; }
     .input--select option::checkmark { display: none; }

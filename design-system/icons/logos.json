@@ -1,5 +1,5 @@
 {
-  "$version": "피그마 기준 v1.0 · 261112 (2026.11.12)",
+  "$version": "피그마 기준 v1.0 · 261118 (2026.11.18)",
   "$description": "피그마 2. Element › Icon_Logo 의 로고 목록. 피그마에서 내보낸 생성물 — 손으로 고치지 않는다. SVG 는 이 폴더의 logo/<이름>.svg",
   "$source": {
     "fileKey": "tXPHUuCgrV3o1STFl7kcvI",
@@ -30,15 +30,15 @@
       "label": "왓핀 로고",
       "product": "wattfin",
       "set": "Icon/50/ic_wattfin",
-      "count": 6
+      "count": 7
     },
     {
       "label": "협력사 로고",
       "product": "common",
       "set": "Icon/40/ic_partnerlogo",
-      "count": 29,
+      "count": 36,
       "exported": "2026-11-12",
-      "note": "칸 200×60(여백 포함). 로고는 비율을 지키고 눈으로 볼 때 크기가 비슷하도록 맞춤. 수협 · H에너지 · 에스와이전기는 이미지 원본뿐이라 SVG 안에 그림 파일이 들어 있음. 한국환경산업기술원(2026-11-11 추가) · 빅웨이브(기후변화청년모임)는 원본 PDF 벡터·그라데이션 그대로 (2026-11-12). 빅웨이브 흰색판은 어두운 바탕용(모든 면 #fff)"
+      "note": "칸 200×60(여백 포함). 로고는 비율을 지키고 눈으로 볼 때 크기가 비슷하도록 맞춤. 수협 · H에너지 · 에스와이전기는 이미지 원본뿐이라 SVG 안에 그림 파일이 들어 있음. 한국환경산업기술원(2026-11-11 추가) · 빅웨이브(기후변화청년모임)는 원본 PDF 벡터·그라데이션 그대로 (2026-11-12). 빅웨이브 흰색판은 어두운 바탕용(모든 면 #fff). 한국수자원공사(2026-11-18 추가)는 원본 PDF 벡터, 그라데이션 2개는 원본 CMYK 정의로 다시 만든 진짜 그라데이션, 심볼 높이는 과학기술정보통신부 · 기후에너지환경부 태극 심볼(27.7)에 맞춤. 한국일보(2026-11-18 추가)는 원본 SVG 벡터 그대로(검정 한 색) · 빅웨이브 남색 글자판(2026-11-18 추가)은 원본 PDF(기후변화청년모임.pdf) 오른쪽 아래 가로형 — 그라데이션판과 모양이 같고 국문 글자만 남색 #1B3E93(CMYK 100·88·0·6) 한 색, 심볼은 그라데이션 그대로 · 엔지니어링공제조합(2026-11-18 추가)은 원본 SVG(엔지니어링공제_Logo.svg)를 피그마에 파일 그대로 올린 벡터(경로 다시 입력 없음) — 원본 191×26 틀째 한 비율(0.7809)로 줄임(가로 · 세로 · 간격 비율 그대로), 칸을 줄이면 로고도 같은 비율로 줄어듦, #1E4897 · 빨간 점 #C7000B · IGC인증원 인증마크 3종(2026-11-19 추가 — ISO 9001 · ISO 14001 · ISO 27001, 인증서 3장에 하나씩)은 IGC 인증원이 고객용으로 배포한 원본(일러스트레이터 PDF) 벡터 그대로, 높이 40. IGC 규정상 제공한 모양 그대로만 쓸 수 있어 색 · 모양을 바꾸지 않는다. 인증서 유효기간 2029.06.07"
     }
   ],
   "logos": [
@@ -47,7 +47,7 @@
       "group": "솔라리스 로고",
       "product": "solarlease",
       "name": "ic_solaleaselogo_logo_kor_color",
-      "figma": "Icon/50/ic_solaleaselogo · Type=logo, Language=kor, Color=color",
+      "figma": "Icon/50/ic_solaleaselogo · 형태=국문, 컬러=color",
       "width": 244,
       "height": 50,
       "file": "logo/ic_solaleaselogo_logo_kor_color.svg"
@@ -57,7 +57,7 @@
       "group": "솔라리스 로고",
       "product": "solarlease",
       "name": "ic_solaleaselogo_logo_kor_white",
-      "figma": "Icon/50/ic_solaleaselogo · Type=logo, Language=kor, Color=white",
+      "figma": "Icon/50/ic_solaleaselogo · 형태=국문, 컬러=white",
       "width": 244,
       "height": 50,
       "file": "logo/ic_solaleaselogo_logo_kor_white.svg"
@@ -67,7 +67,7 @@
       "group": "솔라리스 로고",
       "product": "solarlease",
       "name": "ic_solaleaselogo_logo_eng_color",
-      "figma": "Icon/50/ic_solaleaselogo · Type=logo, Language=eng, Color=color",
+      "figma": "Icon/50/ic_solaleaselogo · 형태=영문, 컬러=color",
       "width": 310.99,
       "height": 50,
       "file": "logo/ic_solaleaselogo_logo_eng_color.svg"
@@ -77,7 +77,7 @@
       "group": "솔라리스 로고",
       "product": "solarlease",
       "name": "ic_solaleaselogo_logo_eng_white",
-      "figma": "Icon/50/ic_solaleaselogo · Type=logo, Language=eng, Color=white",
+      "figma": "Icon/50/ic_solaleaselogo · 형태=영문, 컬러=white",
       "width": 310.99,
       "height": 50,
       "file": "logo/ic_solaleaselogo_logo_eng_white.svg"
@@ -87,7 +87,7 @@
       "group": "솔라리스 로고",
       "product": "solarlease",
       "name": "ic_solaleaselogo_mark_color",
-      "figma": "Icon/50/ic_solaleaselogo · Type=mark, Language=none, Color=color",
+      "figma": "Icon/50/ic_solaleaselogo · 형태=심볼, 컬러=color",
       "width": 68,
       "height": 50,
       "file": "logo/ic_solaleaselogo_mark_color.svg"
@@ -97,7 +97,7 @@
       "group": "솔라리스 로고",
       "product": "solarlease",
       "name": "ic_solaleaselogo_mark_white",
-      "figma": "Icon/50/ic_solaleaselogo · Type=mark, Language=none, Color=white",
+      "figma": "Icon/50/ic_solaleaselogo · 형태=심볼, 컬러=white",
       "width": 68,
       "height": 50,
       "file": "logo/ic_solaleaselogo_mark_white.svg"
@@ -107,7 +107,7 @@
       "group": "솔라리스 협동조합 로고",
       "product": "solarlease",
       "name": "ic_solaleaseCooplogo_logo_kor_color",
-      "figma": "Icon/50/ic_solaleaseCooplogo · Type=logo, Language=kor, Color=color",
+      "figma": "Icon/50/ic_solaleaseCooplogo · Type=logo, Language=kor, 컬러=color",
       "width": 426.54,
       "height": 50,
       "file": "logo/ic_solaleaseCooplogo_logo_kor_color.svg"
@@ -117,7 +117,7 @@
       "group": "솔라리스 협동조합 로고",
       "product": "solarlease",
       "name": "ic_solaleaseCooplogo_logo_kor_white",
-      "figma": "Icon/50/ic_solaleaseCooplogo · Type=logo, Language=kor, Color=white",
+      "figma": "Icon/50/ic_solaleaseCooplogo · Type=logo, Language=kor, 컬러=white",
       "width": 426.54,
       "height": 50,
       "file": "logo/ic_solaleaseCooplogo_logo_kor_white.svg"
@@ -127,7 +127,7 @@
       "group": "딥리뉴어블스 로고",
       "product": "deeprenewables",
       "name": "ic_GNBlogo_korea_color",
-      "figma": "icon/ic_GNBlogo · 속성1=68, 속성2=korea, 속성3=color",
+      "figma": "icon/ic_GNBlogo · 속성1=68, 형태=국문, 컬러=color",
       "width": 180,
       "height": 68,
       "file": "logo/ic_GNBlogo_korea_color.svg"
@@ -137,8 +137,8 @@
       "group": "딥리뉴어블스 로고",
       "product": "deeprenewables",
       "name": "ic_GNBlogo_korea_white",
-      "figma": "icon/ic_GNBlogo · 속성1=68, 속성2=korea, 속성3=white",
-      "width": 180.02,
+      "figma": "icon/ic_GNBlogo · 속성1=68, 형태=국문, 컬러=white",
+      "width": 180,
       "height": 68,
       "file": "logo/ic_GNBlogo_korea_white.svg"
     },
@@ -147,8 +147,8 @@
       "group": "딥리뉴어블스 로고",
       "product": "deeprenewables",
       "name": "ic_GNBlogo_korea_black",
-      "figma": "icon/ic_GNBlogo · 속성1=68, 속성2=korea, 속성3=black",
-      "width": 180.02,
+      "figma": "icon/ic_GNBlogo · 속성1=68, 형태=국문, 컬러=black",
+      "width": 180,
       "height": 68,
       "file": "logo/ic_GNBlogo_korea_black.svg"
     },
@@ -157,8 +157,8 @@
       "group": "딥리뉴어블스 로고",
       "product": "deeprenewables",
       "name": "ic_GNBlogo_eng_color",
-      "figma": "icon/ic_GNBlogo · 속성1=68, 속성2=eng, 속성3=color",
-      "width": 384.16,
+      "figma": "icon/ic_GNBlogo · 속성1=68, 형태=영문, 컬러=color",
+      "width": 385,
       "height": 68,
       "file": "logo/ic_GNBlogo_eng_color.svg"
     },
@@ -167,8 +167,8 @@
       "group": "딥리뉴어블스 로고",
       "product": "deeprenewables",
       "name": "ic_GNBlogo_eng_white",
-      "figma": "icon/ic_GNBlogo · 속성1=68, 속성2=eng, 속성3=white",
-      "width": 384.16,
+      "figma": "icon/ic_GNBlogo · 속성1=68, 형태=영문, 컬러=white",
+      "width": 385,
       "height": 68,
       "file": "logo/ic_GNBlogo_eng_white.svg"
     },
@@ -177,8 +177,8 @@
       "group": "딥리뉴어블스 로고",
       "product": "deeprenewables",
       "name": "ic_GNBlogo_eng_black",
-      "figma": "icon/ic_GNBlogo · 속성1=68, 속성2=eng, 속성3=black",
-      "width": 384.16,
+      "figma": "icon/ic_GNBlogo · 속성1=68, 형태=영문, 컬러=black",
+      "width": 385,
       "height": 68,
       "file": "logo/ic_GNBlogo_eng_black.svg"
     },
@@ -187,8 +187,8 @@
       "group": "딥리뉴어블스 로고",
       "product": "deeprenewables",
       "name": "ic_GNBlogo_mark_color",
-      "figma": "icon/ic_GNBlogo · 속성1=68, 속성2=mark, 속성3=color",
-      "width": 51.4,
+      "figma": "icon/ic_GNBlogo · 속성1=68, 형태=심볼, 컬러=color",
+      "width": 52,
       "height": 68,
       "file": "logo/ic_GNBlogo_mark_color.svg"
     },
@@ -197,8 +197,8 @@
       "group": "딥리뉴어블스 로고",
       "product": "deeprenewables",
       "name": "ic_GNBlogo_mark_white",
-      "figma": "icon/ic_GNBlogo · 속성1=68, 속성2=mark, 속성3=white",
-      "width": 51.4,
+      "figma": "icon/ic_GNBlogo · 속성1=68, 형태=심볼, 컬러=white",
+      "width": 52,
       "height": 68,
       "file": "logo/ic_GNBlogo_mark_white.svg"
     },
@@ -207,8 +207,8 @@
       "group": "왓핀 로고",
       "product": "wattfin",
       "name": "ic_wattfin_englishfull_color",
-      "figma": "Icon/50/ic_wattfin · 속성1=180, 속성2=englishfull, 속성3=color",
-      "width": 219,
+      "figma": "Icon/50/ic_wattfin · 속성1=180, 형태=영문, 컬러=color",
+      "width": 224,
       "height": 50,
       "file": "logo/ic_wattfin_englishfull_color.svg"
     },
@@ -216,9 +216,20 @@
       "id": "1131:140",
       "group": "왓핀 로고",
       "product": "wattfin",
+      "name": "ic_wattfin_englishfull_whitecolor",
+      "figma": "Icon/50/ic_wattfin · 속성1=180, 형태=영문, 컬러=whitecolor",
+      "width": 224,
+      "height": 50,
+      "file": "logo/ic_wattfin_englishfull_whitecolor.svg",
+      "dark": true
+    },
+    {
+      "id": "3775:1564",
+      "group": "왓핀 로고",
+      "product": "wattfin",
       "name": "ic_wattfin_englishfull_white",
-      "figma": "Icon/50/ic_wattfin · 속성1=180, 속성2=englishfull, 속성3=white",
-      "width": 219,
+      "figma": "Icon/50/ic_wattfin · 속성1=180, 형태=영문, 컬러=white",
+      "width": 224,
       "height": 50,
       "file": "logo/ic_wattfin_englishfull_white.svg"
     },
@@ -227,7 +238,7 @@
       "group": "왓핀 로고",
       "product": "wattfin",
       "name": "ic_wattfin_koreanfull_color",
-      "figma": "Icon/50/ic_wattfin · 속성1=180, 속성2=koreanfull, 속성3=color",
+      "figma": "Icon/50/ic_wattfin · 속성1=180, 형태=국문, 컬러=color",
       "width": 96,
       "height": 50,
       "file": "logo/ic_wattfin_koreanfull_color.svg"
@@ -237,7 +248,7 @@
       "group": "왓핀 로고",
       "product": "wattfin",
       "name": "ic_wattfin_koreanfull_white",
-      "figma": "Icon/50/ic_wattfin · 속성1=180, 속성2=koreanfull, 속성3=white",
+      "figma": "Icon/50/ic_wattfin · 속성1=180, 형태=국문, 컬러=white",
       "width": 96,
       "height": 50,
       "file": "logo/ic_wattfin_koreanfull_white.svg"
@@ -247,9 +258,9 @@
       "group": "왓핀 로고",
       "product": "wattfin",
       "name": "ic_wattfin_mark_color",
-      "figma": "Icon/50/ic_wattfin · 속성1=180, 속성2=mark, 속성3=color",
-      "width": 55,
-      "height": 35,
+      "figma": "Icon/50/ic_wattfin · 속성1=180, 형태=심볼, 컬러=color",
+      "width": 78.57,
+      "height": 50,
       "file": "logo/ic_wattfin_mark_color.svg"
     },
     {
@@ -257,9 +268,9 @@
       "group": "왓핀 로고",
       "product": "wattfin",
       "name": "ic_wattfin_mark_white",
-      "figma": "Icon/50/ic_wattfin · 속성1=180, 속성2=mark, 속성3=white",
-      "width": 55,
-      "height": 35,
+      "figma": "Icon/50/ic_wattfin · 속성1=180, 형태=심볼, 컬러=white",
+      "width": 78.57,
+      "height": 50,
       "file": "logo/ic_wattfin_mark_white.svg"
     },
     {
@@ -552,6 +563,76 @@
       "height": 60,
       "file": "logo/ic_partnerlogo_bigwave_white.svg",
       "dark": true
+    },
+    {
+      "id": "3819:2",
+      "group": "협력사 로고",
+      "product": "common",
+      "name": "ic_partnerlogo_bigwave_navy",
+      "figma": "Icon/40/ic_partnerlogo · 회사=빅웨이브 (남색 글자)",
+      "width": 200,
+      "height": 60,
+      "file": "logo/ic_partnerlogo_bigwave_navy.svg"
+    },
+    {
+      "id": "3802:28",
+      "group": "협력사 로고",
+      "product": "common",
+      "name": "ic_partnerlogo_kwater",
+      "figma": "Icon/40/ic_partnerlogo · 회사=한국수자원공사",
+      "width": 200,
+      "height": 60,
+      "file": "logo/ic_partnerlogo_kwater.svg"
+    },
+    {
+      "id": "3813:4",
+      "group": "협력사 로고",
+      "product": "common",
+      "name": "ic_partnerlogo_hankookilbo",
+      "figma": "Icon/40/ic_partnerlogo · 회사=한국일보",
+      "width": 200,
+      "height": 60,
+      "file": "logo/ic_partnerlogo_hankookilbo.svg"
+    },
+    {
+      "id": "3822:47",
+      "group": "협력사 로고",
+      "product": "common",
+      "name": "ic_partnerlogo_egi",
+      "figma": "Icon/40/ic_partnerlogo · 회사=엔지니어링공제",
+      "width": 200,
+      "height": 60,
+      "file": "logo/ic_partnerlogo_egi.svg"
+    },
+    {
+      "id": "3838:72",
+      "group": "협력사 로고",
+      "product": "common",
+      "name": "ic_partnerlogo_igc_iso9001",
+      "figma": "Icon/40/ic_partnerlogo · 회사=IGC인증원 (ISO 9001)",
+      "width": 200,
+      "height": 60,
+      "file": "logo/ic_partnerlogo_igc_iso9001.svg"
+    },
+    {
+      "id": "3841:67",
+      "group": "협력사 로고",
+      "product": "common",
+      "name": "ic_partnerlogo_igc_iso14001",
+      "figma": "Icon/40/ic_partnerlogo · 회사=IGC인증원 (ISO 14001)",
+      "width": 200,
+      "height": 60,
+      "file": "logo/ic_partnerlogo_igc_iso14001.svg"
+    },
+    {
+      "id": "3839:71",
+      "group": "협력사 로고",
+      "product": "common",
+      "name": "ic_partnerlogo_igc_iso27001",
+      "figma": "Icon/40/ic_partnerlogo · 회사=IGC인증원 (ISO 27001)",
+      "width": 200,
+      "height": 60,
+      "file": "logo/ic_partnerlogo_igc_iso27001.svg"
     }
   ]
 }

@@ -11,6 +11,8 @@
 |---|---|---|
 | `tokens.json` | 피그마에서 내보냄 | **값의 원본.** 피그마 변수(Primitives · Brand · Format · Theme) + 텍스트·그림자 스타일. 모드별 값과 참조 경로. 손으로 고치지 않음 |
 | `icons/` | 피그마에서 내보냄 | 피그마 2. Element › Icon(`180:1242`)의 아이콘 SVG(`<크기>/<이름>_<크기>.svg`) + 목록 `icons.json`, Icon_Logo(`197:1838`)의 로고 SVG(`logo/<이름>.svg`) + 목록 `logos.json`. 손으로 고치지 않음 |
+| ↳ 비트맵 로고 | 내보낸 뒤 한 번 변환 | 피그마에 벡터가 아닌 **이미지(PNG) 채우기**로 들어 있는 로고(H에너지 · 화웨이 · 수협 · 에스와이전기)는 피그마가 `<rect fill="url(#pattern)">` + `<pattern><use transform="scale(1/가로 1/세로)">` 로 내보낸다. 축척값이 반올림되어 타일이 0.001% 모자라 가장자리에 옆 타일 조각(검은 선)이 비친다. 다시 내보내면 `pattern` · `defs` 를 걷어내고 같은 자리 · 크기에 `<image x y width height preserveAspectRatio="none" xlink:href="data:…">` 하나로 바꾼다 (2026-11-23). 그림(PNG) 자체는 그대로 |
+| `images/` | 피그마에서 내보냄 | 피그마 2. Element › Image(`4006:9`)의 비트맵 이미지 PNG(`<이름>.png` 1x · `<이름>@2x.png` 2x) + 목록 `images.json`. 벡터가 아닌 그림(인물 · 3D 렌더 등)을 둔다. 손으로 고치지 않음 (2026-11-27) |
 | `guide.json` | 손으로 | **구성표.** 프로덕트 · 포맷 목록, 프로덕트 × 포맷 진행 현황(matrix), 공통 요소, 히스토리, 사용 주의사항, 홈페이지 규격 글. 값(색·크기)은 넣지 않음 |
 | `layout.css` · `components.css` · `motion.css` | 손으로 | 셸·브레이크포인트 / 공통 부품(피그마 3 Component 1:1) / 모션. 역할 토큰(`var(--…)`)만 사용 |
 | `build.mjs` | — | 생성기. 위 파일을 읽어 아래 생성물을 만든다 |
@@ -32,6 +34,7 @@ open design/gallery/index.html
 | 색 · 글자 · 간격 같은 **값** | 피그마 변수를 바꾼다 → `tokens.json` 을 다시 내보낸다 (Claude 에게 "피그마 변수 tokens.json 으로 내보내줘") → 빌드 |
 | **부품** 모양 | 피그마 3 Component → `components.css` → 빌드 |
 | **아이콘 · 로고** | 피그마 2. Element › Icon · Icon_Logo 에서 바꾼다 → Claude 에게 "피그마 아이콘(로고) 다시 내보내줘" (use_figma 로 각 아이콘을 `exportAsync({ format: 'SVG_STRING' })` → `icons/` 덮어쓰기 · 없어진 아이콘 파일 삭제) → 빌드 |
+| **이미지(비트맵)** | 피그마 2. Element › Image 에 이미지 프레임(`Image/프로덕트/img_쓰임_고유명사`, 내보내기 PNG 1x · 2x)을 넣는다 → Claude 에게 "피그마 이미지 다시 내보내줘" (그 프레임을 PNG 1x · 2x 로 내보내 `images/` 에 저장 · `images.json` 갱신) → 빌드 |
 | **진행 현황** (예: 솔라리스 PPT 시작) | `guide.json` 의 `matrix.<프로덕트>.<포맷>.status` · `note` → 빌드 |
 | **히스토리** | `guide.json` 의 `history` 맨 아래에 한 줄 추가 → 빌드 → 피그마 0 Overview › P8 운영 정보의 히스토리에도 같은 줄 |
 | **프로덕트 · 포맷 추가** | 피그마 Brand / Format 컬렉션에 모드 추가 → `tokens.json` 내보내기 → `guide.json` 의 `products` / `formats` / `matrix` 에 추가 → 빌드 |

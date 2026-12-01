@@ -1,5 +1,5 @@
 /* Layout — 피그마 "0 Overview › P9 홈페이지" 규칙. 손으로 관리하는 파일.
- * 피그마 기준 v1.0 · 261112 (2026.11.12) — 딥리뉴통합디자인가이드 표지 버전 (build.mjs 가 자동으로 적음)
+ * 피그마 기준 v1.0 · 261118 (2026.11.18) — 딥리뉴통합디자인가이드 표지 버전 (build.mjs 가 자동으로 적음)
  *
  * 화면 폭        | 구분     | 좌우 여백 | 내용 폭
  * ≥1600         | 큰 PC    | 자동     | 1560 고정, 가운데 정렬
@@ -28,6 +28,8 @@
 /* 페이지 섹션 간격 */
 .wf-section { padding-block: var(--spacing-3xl); }
 @media (max-width: 720px) { .wf-section { padding-block: var(--spacing-2xl); } }
+.wf-section--subtle { background: var(--color-bg-subtle); }   /* 회색 구역 (2026-12-01). 안의 카드는 흰 면 · 그림자 없음 (components.css .card) */
+.wf-section--brand { background: var(--color-bg-brand-subtle); }   /* 연한 파란 구역 (2026-12-01). 안의 카드는 흰 면 · 그림자 shadow/sm 유지 (components.css .card) */
 
 /* 반응형 표시 토글 */
 .wf-only-mobile { display: none; }

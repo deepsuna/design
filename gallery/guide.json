@@ -1,5 +1,5 @@
 {
-  "$version": "피그마 기준 v1.0 · 261112 (2026.11.12)",
+  "$version": "피그마 기준 v1.0 · 261118 (2026.11.18)",
   "$description": "딥리뉴어블스 통합 디자인 가이드 구성표. 프로덕트 3종 × 포맷 3종의 진행 현황 · 공통 요소 · 히스토리 · 사용 주의사항 · 홈페이지 규격 글을 한 곳에서 관리한다. 손으로 고치는 파일이다. 색·크기 같은 값은 넣지 않는다(값의 원본은 피그마 → tokens.json). 고친 뒤 저장소 루트에서 node design/design-system/build.mjs 를 실행하면 갤러리에 반영되고, tokens.json 과 어긋나면 빌드가 멈춘다.",
   "name": "딥리뉴어블스 통합 디자인 가이드",
   "figma": {
@@ -12,6 +12,7 @@
       "homepage": "3041:233",
       "icons": "180:1242",
       "logos": "197:1838",
+      "images": "4006:9",
       "sns": "3554:383"
     }
   },
@@ -53,14 +54,14 @@
     {
       "id": "element",
       "label": "2 Element",
-      "items": "아이콘(16~120px) · 로고(솔라리스 · 솔라리스 협동조합 · 딥리뉴어블스 · 왓핀) · 협력사 로고 26개",
+      "items": "아이콘(16~120px) · 로고(솔라리스 · 솔라리스 협동조합 · 딥리뉴어블스 · 왓핀) · 협력사 로고 26개 · 이미지(비트맵 PNG)",
       "status": "ready",
-      "source": "피그마 2 Element › Icon · Icon_Logo → <code>icons/</code>(SVG · icons.json · logos.json) → 갤러리 '아이콘' 보기(PNG · SVG 다운로드)"
+      "source": "피그마 2 Element › Icon · Icon_Logo → <code>icons/</code>(SVG · icons.json · logos.json) → 갤러리 '아이콘' 보기(PNG · SVG 다운로드) · Image → <code>images/</code>(PNG 1x · 2x · images.json)"
     },
     {
       "id": "component",
       "label": "3 Component",
-      "items": "버튼 · 카드 · 입력창 · 체크 · 라디오 · 스위치 · 칩 · 배지 · CTA · 휴대폰 · 날짜 · 선택 상자 · 세그먼트 · 탭 · 페이지네이션 · 아코디언",
+      "items": "버튼 · 카드 · 입력창 · 체크 · 라디오 · 스위치 · 칩 · 배지 · CTA · 휴대폰 · 날짜 · 선택 상자 · 세그먼트 · 탭 · 페이지네이션 · 아코디언 · 표",
       "status": "ready",
       "source": "피그마 3 Component → <code>components.css</code>"
     }
@@ -435,17 +436,6 @@
       "text": "긴 글 폭 760px · 화면 폭별 제목 크기"
     },
     {
-      "date": "2026-11-04",
-      "type": "추가",
-      "products": [
-        "common"
-      ],
-      "formats": [
-        "common"
-      ],
-      "text": "협력사 로고 26개"
-    },
-    {
       "date": "2026-11-06",
       "type": "수정",
       "products": [
@@ -741,17 +731,6 @@
         "common"
       ],
       "formats": [
-        "homepage"
-      ],
-      "text": "협력사 로고에 한국환경산업기술원(KEITI) 추가 — 2. Element › Icon_Logo, 모두 27개"
-    },
-    {
-      "date": "2026-11-11",
-      "type": "추가",
-      "products": [
-        "common"
-      ],
-      "formats": [
         "common"
       ],
       "text": "24px 회색 시계 아이콘(Icon/24/ic_clock_g) — 시각 선택 상자용"
@@ -883,17 +862,6 @@
       "text": "공지톡 · Feed 가독성 — 글자 키우고 굵게(모햇 블로그 톤), 왓핀 포인트색을 기존 토큰 중 밝은 값으로, 칩 · Q&A 말풍선 재설계(그림자 · 대비). 왓핀 Dark/Light Feed 변형에도 같은 규칙"
     },
     {
-      "date": "2026-11-12",
-      "type": "추가",
-      "products": [
-        "common"
-      ],
-      "formats": [
-        "sns"
-      ],
-      "text": "협력사 로고: 빅웨이브(기후변화청년모임) 가로형 그라데이션 — 2. Element › Icon_Logo › Icon/40/ic_partnerlogo › 회사=빅웨이브 (200×60 칸, 원본 PDF 벡터·그라데이션 그대로). 공지톡 협업소개에 연결. 한국환경산업기술원 로고(2026-11-11 피그마 추가분) SVG · logos.json 반영"
-    },
-    {
       "date": "2026-11-13",
       "type": "수정",
       "products": [
@@ -976,17 +944,6 @@
     },
     {
       "date": "2026-11-13",
-      "type": "추가",
-      "products": [
-        "common"
-      ],
-      "formats": [
-        "sns"
-      ],
-      "text": "협력사 로고 빅웨이브 흰색판 추가 — Icon/40/ic_partnerlogo › 회사=빅웨이브 (흰색), 어두운 바탕용(모든 면 #fff). 공지톡 협업소개(남색 바탕)의 로고를 흰색판으로 교체"
-    },
-    {
-      "date": "2026-11-13",
       "type": "수정",
       "products": [
         "solarlease",
@@ -996,6 +953,303 @@
         "sns"
       ],
       "text": "카카오 700×400 소식 카드 세트 정리: 문구 유형은 사진과 구조가 같아 사진에 합침(유형 8종: 표지 · 사진 · 표 · 단계 · FAQ · 비교 · 도식 · 그래프), 표지의 빈 본문 프레임 삭제. FAQ 말풍선 디자인(질문 brand/primary 오른쪽 정렬 · 답변 bg/dark · 강조 brand/accent · 질문–답변 간격 12). 그래프는 형태별 샘플 5가지(세로 막대 · 가로 막대 · 꺾은선 · 영역 · 도넛) — 색 sns/color/chart/blue · green · red, 축 글자 body-1/Regular, 눈금선 border/default. 카카오 파일 01.DESIGN 가이드적용 사본 22장에 여백 48 · 타이틀/본문 영역 · 로고 y 20 · 높이 24 구조 적용"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "120px 3D 아이콘 144종 추가(기본 24 + 색 120) — 돈 · 문의 · 글쓰기 · 공장 · 관리자 a/b/c · 사람 a/b · 회원 a/b · 편집 a/b/c · 문서 톱니 · 검색 · 검색 겹침 · 태양광 공장 · 태양광 창고 · 지도 핀 · 정면 사람 · 정면 협동조합 · 정면 조합회관 · 정면 톱니. 색 변형 5가지(민트 · 피치 · 라벤더 · 레몬 · 로즈, 레몬 · 로즈는 이번에 처음). 120px 아이콘 22 → 166종, 전체 342종"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "수정",
+      "products": [
+        "wattfin"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "왓핀 영문 로고 새 디자인 — Icon/50/ic_wattfin › englishfull: 폭 219 → 224, \"fin\" 노랑 #FFD666 한 점 → #FFC233 세 글자. 색 이름 정리: 흰 글자 + 노랑(속성3=whitecolor, 어두운 바탕용)과 모두 흰색(속성3=white, 새로 추가)으로 나눔. 왓핀 로고 6 → 7종, 전체 52종 · 표지 배지 v1.0 · 261117"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "SNS 아이콘 64 추가 — 2. Element › Icon › 64px 중형 아이콘: Icon/64/ic_instagram(컬러=black · white) · Icon/64/ic_blog(타입=symbol b| · logo N blog, 컬러=green #44B867 · black #231F20). 원본 PDF(네이버 블로그 로고(신규 리뉴얼 버전).pdf) 벡터 그대로, 64 칸 가운데(인스타 48×48 · 블로그 심볼 44×48 · 블로그 로고 56×18). 피그마 확대 렌더를 원본과 비교 확인. 아이콘 348종"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "네이버 블로그 아이콘 N 마크만 추가 — Icon/64/ic_blog › 타입=n(컬러=green · black). 가로형 로고(N blog)에서 N 원형 마크만 뗀 것, 원본 PDF 벡터 그대로 64 칸 가운데 48×48(원본과 비교 확인). 세트는 두 줄(4 + 2)로 접음. 아이콘 350종"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "카카오톡 채널 아이콘 추가 — Icon/64/ic_kakaochannel(컬러=yellow: 말풍선 #F5DF2B · Ch 글자 #000 / 컬러=black: 말풍선 #231F20 · Ch 글자 뚫림). 원본 벡터 그대로 64 칸 가운데 45.23×48(원본과 비교 확인). 아이콘 352종"
+    },
+    {
+      "date": "2026-11-20",
+      "type": "수정",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "120px 3D 아이콘 docgear(문서 + 톱니) 다시 그림 — 문서가 더 정면을 보고 톱니가 커짐. 기본 + mint · peach · lavender · lemon · rose 6종 SVG 교체"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "삭제",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "120px 3D 아이콘 search(돋보기) 5종 — 기본 · mint · peach · lavender · rose. search_lemon 과 search_overlay 6종은 그대로. 아이콘 347종"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "수정",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "로고 크기 정리 — 왓핀 심볼 55×35 → 78.57×50(다른 형태와 같은 높이, 비율 그대로), 딥리뉴어블스 로고 너비를 정수로(심볼 51.4 → 52 · 영문 384.16 → 385 · 국문 180.02 → 180, 로고는 가운데). 로고 4세트 안쪽 그림을 Scale/Scale · 비율 고정으로. 사용 규칙 '로고 크기는 K(스케일)로만' 추가(피그마 Icon_Logo 머리말 · 컴포넌트 설명 · 주의사항 · SNS 작업 규칙)"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "수정",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "로고 속성 이름 정리 — 솔라리스 로고 Type + Language 를 형태(국문 · 영문 · 심볼) 하나로 합쳐 빈 조합 없음(6칸 = 로고 6개). 딥리뉴어블스 · 왓핀의 속성2 → 형태(국문 · 영문 · 심볼), 속성3 · Color → 컬러로 이름 통일. 값이 하나뿐인 속성(속성1 · 협동조합 Type · Language)과 SVG 파일 이름은 그대로"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "파일 첨부 칸(Input/File · 3. Component › Text Field · 홈페이지 .file-attach + .file-list): 입력칸 없이 \"파일 첨부\" 버튼(Button Ghost · Size=40 · .btn--secondary.btn--md)만, 아래 도움말에 안내 · 오류 문구. 첨부한 파일은 Input/File/Item(.file-list__item)으로 아래에 쌓음 — 선 없이 회색 글씨 · 양끝맞춤 · 이름이 길면 … · 삭제는 밑줄 텍스트 버튼(Button Variant=Text, Icon=Off 추가 · .btn--underline). 파일당 10MB · 최대 5개. 솔라리스 시공사 신청서에 적용"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "삭제",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "120px 3D 아이콘 22종 — solarrental · edit_a(기본 · mint · peach · lemon · rose) · search_overlay 6종 · coophall_front(기본 · mint · peach · lavender · lemon) · gear_front(기본 · mint · peach · lavender · lemon). edit_a_lavender · coophall_front_rose · gear_front_rose 는 그대로. 솔라리스 사이트 동기화 목록에서 search_overlay 뺌"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "추가",
+      "products": [
+        "solarlease"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "이미지(비트맵 PNG) 종류 신설: 피그마 2. Element › Image(4006:9) → design-system/images/(images.json + <이름>.png 1x · <이름>@2x.png 2x) → 갤러리 '아이콘 · 로고' 보기의 '이미지' 구역(PNG 1x · 2x 다운로드). 네이밍 Image/프로덕트/img_쓰임_고유명사. 첫 이미지 img_mate_person_phone(360×434) — 솔라리스 메이트 '지붕 소개만으로도 소개비를 드려요' 인용 카드 인물 이미지(옛 디자인 파일에서 가져옴 · 사용권 확인 필요)"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "수정",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "선택 상자 펼친 목록(.input--select::picker): 아래에 자리가 있으면 항상 입력칸 아래로(position-try-order: normal — 전에는 칸이 화면 아래쪽이면 위로 열림) · 6줄 넘으면 목록 안에서 스크롤(max-block-size — 항목 많은 목록이 GNB 를 덮지 않게). 입력칸 도움말(.field > .field__help) 문단 기본 여백 제거 — <p> 로 써도 입력칸↔도움말 8 (전: 브라우저 여백이 더해져 21)"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "120px 3D 아이콘 30종 — 사업 검토·설계(reviewdesign) · 인허가·서류 작업(permitdoc) · 준공 후 운영·관리(operation) · 현장 시공(sitework) · 시공 품질(quality) × 기본 · mint · peach · lavender · lemon · rose. quality_lemon 별은 은색(레몬 방패와 구분). 아이콘 355종"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "수정",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "120px 3D 아이콘 member_b — 사람을 키우고 메달을 몸에 겹침 · 리본을 사람과 다른 색으로(blue↔peach · mint↔rose · lemon→lavender · lavender→mint) · lemon 메달 은색. 6종 SVG 교체"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "수정",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "120px 3D 아이콘 sitework(안전모) · quality(방패) 크기를 다른 3D 아이콘에 맞춤 — 그림을 85% · 84%로 줄이고 가운데. 12종 SVG 교체"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "삭제",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "120px 3D 아이콘 4종 — edit_a_lavender · search_lemon · coophall_front_rose · gear_front_rose (기본이 지워진 뒤 남아 있던 빈 컴포넌트). 120px 아이콘을 빈칸 없이 다시 정렬: 단독 아이콘 → 묶음별 기본 · mint · peach · lavender · lemon · rose 줄"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "수정",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "표(피그마 3. Component › Table · Table/Cell · 홈페이지 .table-wrap > .table): 칸 선 · 바깥 선 border/default → border/strong 1px, 머리칸 글자 text/secondary → text/strong(활성 열 머리칸도 text/strong — 활성은 bg/brand-subtle + 열 전체 border/brand 2px 테두리로 구분). 행 이름 칸 비활성(Label · Disabled) 추가. 코드는 머리칸 heading-6/Bold · bg/subtle · 가운데, 행 이름 body-2/Medium · 왼쪽, 값 body-1/Medium · 가운데, 칸 사이 세로줄, 수정 칸 .table__action(Button Ghost S = .btn--secondary.btn--xs), 비활성 줄 tr.is-disabled, 바깥 radius/card · 넘치면 가로 스크롤 (전: 머리칸 파란 면 · 흰 글자, 줄 사이 선만 · .table--subtle · 줄 hover 삭제)"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "수정",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "카드 그림자 규칙: 회색 배경(bg/subtle) 위 카드는 흰 면(bg/card) · 그림자 없음 — 피그마 Card 에 Section=White · Gray 속성 추가(Gray 4종: Default · Outlined · KPI · KPI-Down), 코드 .wf-section--subtle(회색 구역 · layout.css) 안 .card 또는 .card--on-gray. 피그마 Card 를 코드에 맞춤: Default · KPI 그림자 shadow/md → shadow/sm, Outlined 그림자 없음(선만). 다크는 그림자 대신 1px 테두리 — 회색 구역 안에서는 회색 면 · 카드 면 · border/elevation 이 같은 색(gray/800)이라 테두리를 border/card 로"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "표 선 두 가지(피그마 Table/Cell · Table 에 Border 속성): Border=Strong(border/strong · 기본 · 구획을 또렷하게 나눠야 하는 곳) · Border=Default(border/default · 배경과 충분히 구분돼 선을 약하게 해도 되는 곳). 바깥 테두리와 칸 선에 같은 값, 글자 · 크기 · 활성 · 비활성은 같음. 예시 표를 Table 컴포넌트(Border=Strong · Default)로. 코드 .table-wrap(기본 Strong) · .table-wrap--border-default. 강조 열의 파란 2px 선은 표 바깥 테두리까지 덮음(바깥 테두리는 .table 에)"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "카드 그림자 규칙 추가: 연한 파란 배경(bg/brand-subtle) 위 카드는 흰 면(bg/card) · 그림자 shadow/sm 유지 — 회색 구역과 달리 그림자를 남긴다(연한 파랑과 흰 면의 경계가 약해서). 코드 .wf-section--brand(연한 파란 구역 · layout.css) 안 .card 또는 .card--on-brand. 다크는 테두리 border/card. 피그마 Card 에 Section=Blue 4종(Default · Outlined · KPI · KPI-Down) 추가"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "사진 위 글자 그림자 추가: 피그마 변수 color/shadow/text-on-photo(black-alpha/60 · 라이트 · 다크 같은 값) + 이펙트 스타일 shadow/text-on-photo(Y 1 · Blur 2), 1. Theme › Shadow Cards 에 견본 추가. 코드 --color-shadow-text-on-photo · .shadow-text-on-photo(text-shadow — 글자 전용, 카드 · 면에는 쓰지 않음). build.mjs 는 shadow/text-… 스타일을 text-shadow 로 내보냄"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "카드 그림자 규칙 추가: 흰 배경 위 색 면 카드(회색 면 .card--subtle · 연한 파란 면 .card--brand-subtle)는 둘 다 그림자 shadow/sm 유지 — 같은 묶음 안에서 한쪽만 그림자가 있으면 안 된다. 연한 파란 면 변형 .card--brand-subtle 추가 · 피그마 Card 에 Variant=Subtle · Brand-Subtle 추가. 적용: 솔라리스 파트너 페이지(영업 파트너 · 시공사) '함께 나누는 일'의 회색 카드 줄 · 파란 카드 줄"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "강조 카드 색: 피그마 변수 color/bg/brand-muted(라이트 blue/100 #CCE5FF · 다크 brand/muted-dark — 솔라리스 navy/900 · 왓핀 blue/100 · 딥리뉴어블스 navy/500) 추가 → tokens.json 내보내기. 회색 바탕 위에서 카드 한 묶음을 눈에 띄게 할 때(연한 파랑 bg/brand-subtle 은 회색과 대비 1.01 이라 묻힘 · blue/100 은 1.19). 피그마 Card Variant=Emphasis(Section White · Gray, 그림자 없음) · 코드 .card--emphasis. 0. Overview P12 \"카드 강조 색 제안\"에서 A안 채택"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "수정",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "표 활성 열 머리칸: bg/brand-subtle → 한 단계 진한 bg/brand-muted(blue/100), 값 칸은 bg/brand-subtle 그대로. 피그마 예시 표에 직접 넣은 #D6E8FF(가이드에 없는 색)를 가장 가까운 가이드 색으로 연결 · 코드 .table thead th.is-active"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "common"
+      ],
+      "text": "120px 3D 아이콘 32종 — 영업자(sales) · 관리자(manager) · 공사장(construction) · 안전관리자(safety) · 작업자(worker) × 기본 · mint · peach · lavender · lemon · rose, 해(sun) · 해+구름(suncloud)은 모든 색이 같아 기본 1종씩. lemon 은 안전모 · 가방 잠금쇠 · 크레인 고리를 은색으로. 아이콘 383종"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "수정",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage"
+      ],
+      "text": "카드 그림자 규칙 수정: 흰 배경 위 색 면 카드(회색 면 .card--subtle · 연한 파란 면 .card--brand-subtle)는 그림자 없음 — 면 색만으로 바탕과 구분(전 12-01: 둘 다 shadow/sm 유지). 같은 묶음 안에서는 둘 다 같게(이제 둘 다 없음). 피그마 Card Variant=Subtle · Brand-Subtle(Section=White) 그림자 제거. 적용: 솔라리스 함께하기 '함께하면 좋은 점' · 시공사 '업무 범위'"
     }
   ],
   "apply": {
@@ -1050,7 +1304,7 @@
             "copies": [
               {
                 "label": "처음 한 번 · 규칙",
-                "copy": "[딥리뉴 디자인 가이드 · SNS 작업 규칙] 이 규칙으로 작업해줘.\n가이드 파일: https://www.figma.com/design/tXPHUuCgrV3o1STFl7kcvI/\n작업 파일: (링크)\n채널: (카카오톡 / 블로그)\n1. 가이드 파일 3. Component 에서 위 채널의 템플릿을 가져와 시작한다. 템플릿은 출발점이고, 내용에 맞게 고쳐 쓴다.\n   카카오톡 → 3. Component › 카카오톡 템플릿\n     피드 · 썸네일 · 공지톡 · 1080 → SNS/Feed 1080×1350 · 공지톡 또는 SNS/Feed 1080×1350\n     자유 구성 → SNS/Feed 1080×1350 · SNS/Kakao 800×600 의 \"콘텐츠\" 영역을 자유롭게 채운다. 필요한 조각은 공지톡 · 700×400 템플릿에서 가져다 고쳐 쓴다\n     배너 · 메시지 · 800 → SNS/Kakao 800×600\n     소식 · 카드 · 700 → SNS/Kakao 700×400\n   블로그 → 3. Component › 블로그 템플릿 (준비 중)\n2. 내 말이 애매하면 묻지 말고 고른다: 채널을 모르면 카카오톡 피드, 유형을 모르면 내용에 맞는 유형. 무엇을 골랐는지 한 줄로 알려준다. 질문은 꼭 필요할 때 하나만.\n3. 작업 파일의 \"채널 · 용도 · 크기\" 섹션에 놓는다. 프레임 크기 · 상하좌우 여백 · 로고 자리 · 제목(태그 · 헤드라인)의 자리와 글자 크기 · 주석 자리는 가이드 그대로 둔다. 제목과 주석 사이 콘텐츠 영역은 배치 · 개수 · 그림을 자유롭게 고친다(필요하면 인스턴스를 풀어도 된다).\n4. 색 · 글자 크기 · 간격은 가이드의 색 변수 · 글자 스타일 · 간격 값만 쓴다. 로고 · 아이콘은 가이드 컴포넌트를 그대로 쓴다. 글이 넘치면 줄일 안을 제안해 드립니다.\n5. 사진 · 협업사 로고는 딥리뉴통합디자인가이드(원본 피그마)에 관련 이미지가 있으면 넣는다. 없으면 유저가 골라 넣을 수 있게 샘플을 만들어 둔다.\n6. 끝나면 만든 프레임 이름과 확인할 점만 짧게 보고한다."
+                "copy": "[딥리뉴 디자인 가이드 · SNS 작업 규칙] 이 규칙으로 작업해줘.\n가이드 파일: https://www.figma.com/design/tXPHUuCgrV3o1STFl7kcvI/\n작업 파일: (링크)\n채널: (카카오톡 / 블로그)\n1. 가이드 파일 3. Component 에서 위 채널의 템플릿을 가져와 시작한다. 템플릿은 출발점이고, 내용에 맞게 고쳐 쓴다.\n   카카오톡 → 3. Component › 카카오톡 템플릿\n     피드 · 썸네일 · 공지톡 · 1080 → SNS/Feed 1080×1350 · 공지톡 또는 SNS/Feed 1080×1350\n     자유 구성 → SNS/Feed 1080×1350 · SNS/Kakao 800×600 의 \"콘텐츠\" 영역을 자유롭게 채운다. 필요한 조각은 공지톡 · 700×400 템플릿에서 가져다 고쳐 쓴다\n     배너 · 메시지 · 800 → SNS/Kakao 800×600\n     소식 · 카드 · 700 → SNS/Kakao 700×400\n   블로그 → 3. Component › 블로그 템플릿 (준비 중)\n2. 내 말이 애매하면 묻지 말고 고른다: 채널을 모르면 카카오톡 피드, 유형을 모르면 내용에 맞는 유형. 무엇을 골랐는지 한 줄로 알려준다. 질문은 꼭 필요할 때 하나만.\n3. 작업 파일의 \"채널 · 용도 · 크기\" 섹션에 놓는다. 프레임 크기 · 상하좌우 여백 · 로고 자리 · 제목(태그 · 헤드라인)의 자리와 글자 크기 · 주석 자리는 가이드 그대로 둔다. 제목과 주석 사이 콘텐츠 영역은 배치 · 개수 · 그림을 자유롭게 고친다(필요하면 인스턴스를 풀어도 된다).\n4. 색 · 글자 크기 · 간격은 가이드의 색 변수 · 글자 스타일 · 간격 값만 쓴다. 로고 · 아이콘은 가이드 컴포넌트를 그대로 쓰고, 로고 크기는 K(스케일)로만 바꾼다(모서리 끌기 금지). 글이 넘치면 줄일 안을 제안해 드립니다.\n5. 사진 · 협업사 로고는 딥리뉴통합디자인가이드(원본 피그마)에 관련 이미지가 있으면 넣는다. 없으면 유저가 골라 넣을 수 있게 샘플을 만들어 둔다.\n6. 끝나면 만든 프레임 이름과 확인할 점만 짧게 보고한다."
               },
               {
                 "label": "그다음부터 · 입력 양식",
@@ -1098,6 +1352,10 @@
     {
       "title": "부품 이름 1:1",
       "text": "피그마 부품 1개 = CSS 클래스 1개 = React 부품 1개. <code>Button / Primary</code> → <code>.btn--primary</code> → <code>&lt;Button variant=\"primary\"&gt;</code>. 새 부품은 피그마 → <code>components.css</code> → React 래퍼 순서로 만듭니다."
+    },
+    {
+      "title": "로고 크기는 K(스케일)로",
+      "text": "피그마에서 로고 인스턴스 크기는 <b>K(스케일 도구)</b> 로만 바꿉니다. 모서리를 끌어 줄인 뒤 형태(국문 · 영문 · 심볼)를 바꾸면 높이는 그대로, 너비만 원래대로 돌아가 로고가 찌그러집니다. K 로 줄이면 형태 · 컬러를 바꿔도 같은 높이로 유지됩니다."
     },
     {
       "title": "포맷",

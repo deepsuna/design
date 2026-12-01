@@ -150,6 +150,8 @@ function brandCss(brand, { allBrands = false, channel = null } = {}) {
   out += `\n/* 6. 그림자 — 라이트는 그림자, 다크는 투명 그림자 + 1px 테두리 */\n`;
   for (const [name, layers] of Object.entries(tokens.effectStyles)) {
     const shadow = layers.map((l) => `${l.offsetX} ${l.offsetY} ${l.blur} ${l.spread} ${refToVar(l.color)}`).join(', ');
+    // 글자 그림자 (shadow/text-…, 2026-12-01 사진 위 글자) — 면이 아니라 글자에 쓰므로 text-shadow · 번짐(spread) 없음 · 테두리 없음
+    if (name.startsWith('shadow/text-')) { out += `.${name.replace('/', '-')} { text-shadow: ${layers.map((l) => `${l.offsetX} ${l.offsetY} ${l.blur} ${refToVar(l.color)}`).join(', ')}; }\n`; continue; }
     out += `.${name.replace('/', '-')} { box-shadow: ${shadow}; border: 1px solid var(--color-border-elevation); }\n`;
   }
   return out;
@@ -172,7 +174,7 @@ const stampFile = (p) => {
   }
   if (out !== s) writeFileSync(p, out);
 };
-for (const f of ['layout.css', 'components.css', 'motion.css', 'guide.json', 'icons/icons.json', 'icons/logos.json']) stampFile(join(root, f));
+for (const f of ['layout.css', 'components.css', 'motion.css', 'guide.json', 'icons/icons.json', 'icons/logos.json', 'images/images.json']) stampFile(join(root, f));
 
 mkdirSync(join(root, 'dist'), { recursive: true });
 const dist = {};
@@ -357,6 +359,14 @@ const histFilters = histFilter('product', '프로덕트', [['all', '전체'], ['
 // ---------- 아이콘 — 피그마 2. Element › Icon 을 내보낸 icons/(icons.json + SVG). 크기별 목록 + PNG · SVG 다운로드 ----------
 const ICONS = JSON.parse(readFileSync(join(root, 'icons', 'icons.json'), 'utf8'));
 const LOGOS = JSON.parse(readFileSync(join(root, 'icons', 'logos.json'), 'utf8')); // 피그마 2. Element › Icon_Logo — 프로덕트별 로고
+// 피그마 2. Element › Image — 비트맵(PNG) 이미지. images/(images.json + <이름>.png · <이름>@2x.png). 없으면 구역을 그리지 않는다 (2026-11-27)
+const IMAGES = existsSync(join(root, 'images', 'images.json')) ? JSON.parse(readFileSync(join(root, 'images', 'images.json'), 'utf8')) : { groups: [], images: [] };
+const pngB64 = (f) => readFileSync(join(root, 'images', f)).toString('base64');
+const imageCard = (i) => `<div class="g-icon" data-search="${(i.name + ' ' + i.figma + ' ' + (i.group || '') + ' ' + (i.use || '')).toLowerCase()}">
+          <div class="g-icon__tile"><img src="data:image/png;base64,${pngB64(i.file)}" width="${i.width}" height="${i.height}" alt="${i.name}" data-file="${i.name}"${i.file2x ? ` data-src2x="data:image/png;base64,${pngB64(i.file2x)}"` : ''}></div>
+          <div class="g-icon__meta"><code class="g-icon__name">${i.name.replace(/_/g, '_<wbr>')}</code><span class="text-caption-2 g-muted">${i.figma}</span><span class="text-caption-2 g-muted">${i.width}×${i.height}px · PNG${i.use ? ' · ' + i.use : ''}</span>${i.note ? `<span class="text-caption-2 g-muted">${i.note}</span>` : ''}</div>
+          <div class="g-icon__actions"><button class="btn btn--secondary btn--sm" data-dlimg="1">PNG 1x 다운로드</button>${i.file2x ? '<button class="btn btn--secondary btn--sm" data-dlimg="2">PNG 2x 다운로드</button>' : ''}</div>
+        </div>`;
 // 칠·선 색이 모두 밝은 아이콘(흰색 계열)은 어두운 바탕에 보여준다. defs · mask 안의 white 는 모양 정의라 뺀다
 const lum = (c) => {
   let h = { white: 'ffffff', black: '000000' }[c.toLowerCase()] || (c.startsWith('#') ? c.slice(1) : null);
@@ -372,7 +382,7 @@ const isLightIcon = (svg) => {
 };
 const iconCard = (i) => {
   const svg = readFileSync(join(root, 'icons', i.file), 'utf8');
-  return `<div class="g-icon${isLightIcon(svg) ? ' g-icon--dark' : ''}" data-search="${(i.name + ' ' + i.figma + ' ' + (i.group || '')).toLowerCase()}">
+  return `<div class="g-icon${i.dark || isLightIcon(svg) ? ' g-icon--dark' : ''}" data-search="${(i.name + ' ' + i.figma + ' ' + (i.group || '')).toLowerCase()}">
           <div class="g-icon__tile"><img src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}" width="${i.width}" height="${i.height}" alt="${i.name}" data-file="${i.size ? `${i.name}_${i.size}` : i.name}"></div>
           <div class="g-icon__meta"><code class="g-icon__name">${i.name.replace(/_/g, '_<wbr>')}</code><span class="text-caption-2 g-muted">${i.figma}</span><span class="text-caption-2 g-muted">${i.width}×${i.height}px${i.duplicateOf ? ' · <b>피그마에 같은 아이콘이 하나 더 있음</b>' : ''}</span></div>
           <div class="g-icon__actions"><button class="btn btn--secondary btn--sm" data-dl="png">PNG 다운로드</button><button class="btn btn--secondary btn--sm" data-dl="svg">SVG 다운로드</button></div>
@@ -389,7 +399,7 @@ const iconView = `
         <div class="g-switch"><span class="text-caption-1 g-muted">PNG 배율</span>${[1, 2, 3].map((s) => `<button class="chip" data-pngscale="${s}">${s}x</button>`).join('')}</div>
         <span class="text-caption-1 g-muted g-icon-count"></span>
       </div>
-      <nav class="g-icon-jump" aria-label="바로 가기"><a class="chip" href="#icon-logo">로고</a>${ICONS.sections.map((s) => `<a class="chip" href="#icon-${s.size}">${s.size}px</a>`).join('')}</nav>
+      <nav class="g-icon-jump" aria-label="바로 가기"><a class="chip" href="#icon-logo">로고</a>${IMAGES.images.length ? '<a class="chip" href="#icon-image">이미지</a>' : ''}${ICONS.sections.map((s) => `<a class="chip" href="#icon-${s.size}">${s.size}px</a>`).join('')}</nav>
     </section>
     <div id="icon-logo" class="g-icon-logos">
 ${LOGOS.groups.map((g, n) => `    <section class="g-section g-icon-sec g-icon-sec--logo${g.product === 'common' ? ' g-icon-sec--partner' : ''}" id="icon-logo-${n + 1}">
@@ -399,7 +409,16 @@ ${LOGOS.groups.map((g, n) => `    <section class="g-section g-icon-sec g-icon-se
       </div>
     </section>`).join('\n')}
     </div>
-${ICONS.sections.map((s) => `    <section class="g-section g-icon-sec" id="icon-${s.size}" style="--tile: ${Math.max(48, s.size + 24)}px">
+${IMAGES.images.length ? `    <div id="icon-image" class="g-icon-logos">
+${IMAGES.groups.map((g) => `    <section class="g-section g-icon-sec g-icon-sec--logo g-icon-sec--image">
+      <h3 class="text-heading-5">${g.label} <small class="text-body-2 g-muted">${g.count}개 · ${LABEL[g.product] || '공통'} · 피그마 <a href="${figmaNode('images')}" target="_blank" rel="noreferrer">2. Element › Image</a></small></h3>
+      <p class="text-body-2 g-muted">${IMAGES.namingRule}</p>
+      <div class="g-icon-grid">
+        ${IMAGES.images.filter((l) => l.group === g.label).map(imageCard).join('\n        ')}
+      </div>
+    </section>`).join('\n')}
+    </div>
+` : ''}${ICONS.sections.map((s) => `    <section class="g-section g-icon-sec" id="icon-${s.size}" style="--tile: ${Math.max(48, s.size + 24)}px">
       <h3 class="text-heading-5">${s.label} <small class="text-body-2 g-muted">${s.count}개</small></h3>
       <div class="g-icon-grid">
         ${ICONS.icons.filter((i) => i.size === s.size).map(iconCard).join('\n        ')}
@@ -489,6 +508,7 @@ ${fmtCss}
 .g-icon-sec--logo .g-icon { flex-wrap: wrap; align-items: flex-start; }
 .g-icon-sec--logo .g-icon__tile { flex: 1 1 100%; width: auto; height: auto; justify-content: start; padding: var(--spacing-lg); }
 /* 협력사 로고는 칸이 200×60 으로 모두 같아서 일반 아이콘처럼 좁은 칸에 여러 개 */
+.g-icon-sec--image .g-icon__tile img { max-width: 100%; height: auto; }   /* 비트맵 이미지는 칸 폭을 넘지 않게 (2026-11-27) */
 .g-icon-sec--partner .g-icon-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
 .g-icon-sec--partner .g-icon { flex-wrap: wrap; align-items: center; }
 .g-icon-sec--partner .g-icon__actions { flex-direction: row; width: 100%; }
@@ -624,19 +644,33 @@ ${SPEC_TYPE.map(([k, a, b, c, d]) => `            <tr><td>${k}</td><td>${a}</td>
     </section>
 
     <section class="g-section">
-      <h2 class="text-heading-4">2. 카드</h2><p class="text-body-2 g-muted g-note">.card + 변형(--outlined --subtle --kpi) · 그림자 .shadow-sm/md/lg</p>
+      <h2 class="text-heading-4">2. 카드</h2><p class="text-body-2 g-muted g-note">.card + 변형(--outlined --subtle --brand-subtle --emphasis --kpi) · 그림자 .shadow-sm/md/lg · 회색 배경 위는 흰 면 · 그림자 없음(.wf-section--subtle 안 · .card--on-gray, 피그마 Card Section=Gray)</p>
       <div class="g-grid-3">
-        <div class="card"><div class="card__title">기본 카드</div><p class="card__desc">border/default · radius/card · 배경 bg/default</p></div>
+        <div class="card"><div class="card__title">기본 카드</div><p class="card__desc">shadow/sm · radius/card · 배경 bg/card. 다크는 그림자 대신 1px 테두리(border/elevation)</p></div>
         <div class="card card--outlined shadow-md"><div class="card__title">Outlined + shadow/md</div><p class="card__desc">다크에서는 그림자 대신 1px 테두리(border/elevation)</p></div>
         <div class="card card--subtle"><div class="card__title">Subtle</div><p class="card__desc">bg/subtle 배경</p></div>
         <div class="card card--kpi"><p class="card__desc">누적 발전량</p><div class="card__value">1,284 MWh</div><span class="text-caption-1 card__delta-up">▲ 12.4% 전월 대비</span></div>
         <div class="card card--kpi"><p class="card__desc">월 정산 이자</p><div class="card__value">₩ 3,920,000</div><span class="text-caption-1 card__delta-down">▼ 2.1%</span></div>
         <div class="card shadow-lg"><div class="card__title">shadow/lg</div><p class="card__desc">key + ambient 2겹</p></div>
       </div>
+      <div class="wf-section--subtle" id="card-on-gray" style="margin-top:var(--spacing-lg); padding:var(--spacing-lg); border-radius:var(--radius-md)">
+        <p class="text-body-2 g-muted" style="margin:0 0 var(--spacing-sm)">회색 구역 .wf-section--subtle 안 — 카드는 흰 면 · 그림자 없음 (피그마 Card Section=Gray)</p>
+        <div class="g-grid-3">
+          <div class="card"><div class="card__title">기본 카드</div><p class="card__desc">흰 면 · 그림자 없음</p></div>
+          <div class="card card--subtle"><div class="card__title">Subtle</div><p class="card__desc">회색 구역 안에서는 Subtle 도 흰 면</p></div>
+          <div class="card card--kpi"><p class="card__desc">누적 발전량</p><div class="card__value">1,284 MWh</div><span class="text-caption-1 card__delta-up">▲ 12.4% 전월 대비</span></div>
+        </div>
+        <p class="text-body-2 g-muted" style="margin:var(--spacing-lg) 0 var(--spacing-sm)">강조 카드 .card--emphasis — 회색 위에서 한 묶음을 눈에 띄게 (면 bg/brand-muted · 피그마 Card Variant=Emphasis)</p>
+        <div class="g-grid-3" id="card-emphasis">
+          <div class="card card--emphasis"><div class="card__title">사업지 발굴</div><p class="card__desc">공장 · 창고 지붕 발굴</p></div>
+          <div class="card card--emphasis"><div class="card__title">고객 상담 · 제안 · 현장 미팅</div><p class="card__desc">건물주님을 만나 상담 · 제안하고 현장 미팅 진행</p></div>
+          <div class="card card--brand-subtle"><div class="card__title">비교: 연한 파랑 .card--brand-subtle</div><p class="card__desc">회색 위에서는 흰 면이 되어 구분이 안 됨 — 강조는 .card--emphasis</p></div>
+        </div>
+      </div>
     </section>
 
     <section class="g-section">
-      <h2 class="text-heading-4">3. 입력창 · 폼</h2><p class="text-body-2 g-muted g-note">.field .input .check .switch · 폼 최대 폭 688</p>
+      <h2 class="text-heading-4">3. 입력창 · 폼</h2><p class="text-body-2 g-muted g-note">.field .input .check .switch · 파일 첨부 .file-attach + .file-list (피그마 Input/File) · 폼 최대 폭 688</p>
       <div class="wf-shell--form g-form">
         <div class="field"><label class="field__label">이름 <span class="req">*</span></label><input class="input" placeholder="홍길동"><span class="field__help">실명을 입력해 주세요</span></div>
         <div class="field"><label class="field__label">이메일</label><input class="input" value="user@example.com" aria-invalid="true"><span class="field__help field__help--error">올바른 이메일 형식이 아닙니다</span></div>
@@ -645,6 +679,8 @@ ${SPEC_TYPE.map(([k, a, b, c, d]) => `            <tr><td>${k}</td><td>${a}</td>
         <div class="field"><label class="field__label">문의 내용</label><textarea class="input" placeholder="문의 남겨주시면 3영업일 이내 답변드립니다"></textarea></div>
         <div class="field"><label class="field__label">문의 내용 (DB 값 · 수정 불가)</label><textarea class="input" readonly>지붕 면적은 약 120평이며, 남향입니다.</textarea></div>
         <div class="field"><label class="field__label">비활성 여러 줄</label><textarea class="input" placeholder="입력할 수 없습니다" disabled></textarea></div>
+        <div class="field" id="file-attach"><label class="field__label">회사 소개서 · 자료 첨부 <span class="g-muted">(선택)</span></label><div class="file-attach"><button class="btn btn--secondary btn--md" type="button">파일 첨부</button></div><span class="field__help">회사 소개서 · 시공 실적 자료 · 설명서 등 (PDF · PPT · 워드 · 한글 · 이미지, 파일당 10MB · 최대 5개)</span></div>
+        <div class="field"><label class="field__label">회사 소개서 · 자료 첨부 <span class="g-muted">(선택) · 첨부됨</span></label><div class="file-attach"><button class="btn btn--secondary btn--md" type="button">파일 첨부</button></div><span class="field__help">회사 소개서 · 시공 실적 자료 · 설명서 등 (PDF · PPT · 워드 · 한글 · 이미지, 파일당 10MB · 최대 5개)</span><ul class="file-list"><li class="file-list__item"><span class="file-list__name">261127 설명회 자료집★.pdf</span><span class="file-list__size">3.3MB</span><button class="btn btn--text btn--underline" type="button" aria-label="261127 설명회 자료집★.pdf 삭제">삭제</button></li><li class="file-list__item"><span class="file-list__name">회사소개서_2026.pptx</span><span class="file-list__size">8.1MB</span><button class="btn btn--text btn--underline" type="button" aria-label="회사소개서_2026.pptx 삭제">삭제</button></li><li class="file-list__item"><span class="file-list__name">시공실적_목록.hwp</span><span class="file-list__size">540KB</span><button class="btn btn--text btn--underline" type="button" aria-label="시공실적_목록.hwp 삭제">삭제</button></li><li class="file-list__item"><span class="file-list__name">2026년 하반기 지붕형 태양광 발전소 시공 실적 · 준공 사진 · 안전 점검 기록 모음 최종본(수정 3차 반영).pdf</span><span class="file-list__size">9.8MB</span><button class="btn btn--text btn--underline" type="button" aria-label="긴 이름 파일 삭제">삭제</button></li></ul></div>
         <div class="g-row"><label class="check"><input type="checkbox" checked> 개인정보 수집 동의</label><label class="check"><input type="radio" name="r" checked> 개인</label><label class="check"><input type="radio" name="r"> 법인</label><button class="switch" role="switch" aria-checked="true" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')==='true'?'false':'true')"></button></div>
       </div>
     </section>
@@ -661,17 +697,22 @@ ${SPEC_TYPE.map(([k, a, b, c, d]) => `            <tr><td>${k}</td><td>${a}</td>
     </section>
 
     <section class="g-section">
-      <h2 class="text-heading-4">5. 표</h2><p class="text-body-2 g-muted g-note">.table (+ --subtle) · 목록 최대 폭 1200</p>
+      <h2 class="text-heading-4">5. 표</h2><p class="text-body-2 g-muted g-note">.table-wrap &gt; .table (피그마 Table · Table/Cell) · 선 Border=Strong(기본) · Border=Default(.table-wrap--border-default) · 머리칸 thead th · 행 이름 tbody th · 값 td · 활성 열 칸마다 .is-active · 비활성 줄 tr.is-disabled · 수정 칸 .table__action · 목록 최대 폭 1200</p>
+      ${[['', 'table', 'Border = Strong (기본) · 선명한 구분선 — 구획을 또렷하게 나눠야 하는 곳'], [' table-wrap--border-default', 'table-border-default', 'Border = Default · 연한 구분선 — 배경과 충분히 구분돼 선을 약하게 해도 되는 곳 (.table-wrap--border-default)']].map(([mod, id, label], i) => `
+      <p class="text-body-2 g-muted" style="margin:${i ? 'var(--spacing-xl)' : '0'} 0 var(--spacing-xs)">${label}</p>
       <div class="wf-shell--list" style="padding:0">
-        <table class="table">
-          <thead><tr><th>회차</th><th>납입일</th><th class="num">납입액</th><th class="num">이자</th><th>상태</th></tr></thead>
-          <tbody>
-            <tr><td>1회차</td><td>2026-09-25</td><td class="num">1,000,000</td><td class="num">8,333</td><td><span class="badge badge--success">완료</span></td></tr>
-            <tr><td>2회차</td><td>2026-10-25</td><td class="num">1,000,000</td><td class="num">8,333</td><td><span class="badge badge--warning">예정</span></td></tr>
-            <tr><td>3회차</td><td>2026-11-25</td><td class="num">1,000,000</td><td class="num">—</td><td><span class="badge badge--gray">대기</span></td></tr>
-          </tbody>
-        </table>
-      </div>
+        <div class="table-wrap${mod}" id="${id}">
+          <table class="table">
+            <thead><tr><th scope="col">설비 용량</th><th scope="col">STEP 1 소개형</th><th scope="col" class="is-active">STEP 2 동행형</th><th scope="col">관리</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">100kW (약 200평)</th><td class="num">200만 원</td><td class="num is-active">500만 원</td><td><span class="table__action">확정 <button class="btn btn--secondary btn--xs" type="button">수정</button></span></td></tr>
+              <tr><th scope="row">500kW (약 1,000평)</th><td class="num">1,000만 원</td><td class="num is-active">2,500만 원</td><td><span class="table__action">확정 <button class="btn btn--secondary btn--xs" type="button">수정</button></span></td></tr>
+              <tr><th scope="row">1,000kW (약 2,000평)</th><td class="num">2,000만 원</td><td class="num is-active">5,000만 원</td><td><span class="table__action">확정 <button class="btn btn--secondary btn--xs" type="button">수정</button></span></td></tr>
+              <tr class="is-disabled"><th scope="row">2,000kW (준비 중)</th><td>—</td><td class="is-active">—</td><td><span class="table__action">준비 중 <button class="btn btn--secondary btn--xs" type="button" disabled>수정</button></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`).join('')}
     </section>
 
     <section class="g-section">
@@ -837,6 +878,11 @@ ${swatches}
       c.toBlob(function (blob) { saveFile(blob, name + (pngScale > 1 ? '@' + pngScale + 'x' : '') + '.png'); }, 'image/png');
     };
     src.src = img.src;
+  }); });
+  // 이미지(비트맵 PNG) — 내장된 1x · 2x 파일을 그대로 저장한다 (2026-11-27)
+  document.querySelectorAll('[data-dlimg]').forEach(function (b) { b.addEventListener('click', function () {
+    var img = b.closest('.g-icon').querySelector('img'), two = b.dataset.dlimg === '2';
+    fetch(two ? img.dataset.src2x : img.src).then(function (r) { return r.blob(); }).then(function (blob) { saveFile(blob, img.dataset.file + (two ? '@2x' : '') + '.png'); });
   }); });
   iconUi(); iconFilter();
   // 주소의 #icon-72 같은 위치로 이동 — 보기가 정해진 뒤에야 그 섹션이 보이므로 여기서 한 번 더 스크롤
