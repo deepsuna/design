@@ -543,6 +543,10 @@ ${fmtCss}
 .g-copy__btn { align-self: flex-end; }
 .g-apply__notes { margin: 0; padding-left: 1.2em; }
 .g-apply__items { margin: 0; padding-left: 1.2em; } /* 단계 안 목록 (2026-11-12) */
+.g-apply__step > p, .g-apply__items li { white-space: pre-line; } /* 안내 문구 줄바꿈 그대로 (2026-12-01) */
+.g-apply__items li + li { margin-top: var(--spacing-xs); }
+.g-apply__step > p strong { color: var(--color-text-strong); font-weight: var(--font-weight-bold); } /* 설명 안 강조 줄 (2026-12-01) */
+.g-apply__tree { display: block; margin-top: var(--spacing-xs); padding: var(--spacing-sm); background: var(--color-bg-subtle); border: 1px solid var(--color-border-default); border-radius: var(--radius-sm); font-family: ui-monospace, Menlo, monospace; font-size: var(--font-size-caption-1); line-height: 1.6; white-space: pre; overflow-x: auto; } /* 폴더 그림 (2026-12-01) */
 .g-fill { color: var(--color-text-brand); font-weight: 700; } /* 복사 칸에서 사용자가 적는 자리 */
 .g-apply__step .g-copy + .g-copy { margin-top: var(--spacing-xs); }
 .g-apply__notes li + li { margin-top: var(--spacing-xxs); }

@@ -2783,6 +2783,10 @@ body { font-family: var(--font-family-base); font-size: var(--font-size-body-1);
 .g-copy__btn { align-self: flex-end; }
 .g-apply__notes { margin: 0; padding-left: 1.2em; }
 .g-apply__items { margin: 0; padding-left: 1.2em; } /* 단계 안 목록 (2026-11-12) */
+.g-apply__step > p, .g-apply__items li { white-space: pre-line; } /* 안내 문구 줄바꿈 그대로 (2026-12-01) */
+.g-apply__items li + li { margin-top: var(--spacing-xs); }
+.g-apply__step > p strong { color: var(--color-text-strong); font-weight: var(--font-weight-bold); } /* 설명 안 강조 줄 (2026-12-01) */
+.g-apply__tree { display: block; margin-top: var(--spacing-xs); padding: var(--spacing-sm); background: var(--color-bg-subtle); border: 1px solid var(--color-border-default); border-radius: var(--radius-sm); font-family: ui-monospace, Menlo, monospace; font-size: var(--font-size-caption-1); line-height: 1.6; white-space: pre; overflow-x: auto; } /* 폴더 그림 (2026-12-01) */
 .g-fill { color: var(--color-text-brand); font-weight: 700; } /* 복사 칸에서 사용자가 적는 자리 */
 .g-apply__step .g-copy + .g-copy { margin-top: var(--spacing-xs); }
 .g-apply__notes li + li { margin-top: var(--spacing-xxs); }
@@ -5287,14 +5291,47 @@ body { font-family: var(--font-family-base); font-size: var(--font-size-body-1);
     <section class="g-section g-apply">
       <h2 class="text-heading-3">1. 홈페이지 (코드 · CSS)</h2><p class="text-body-1 g-muted g-note">바꾸는 순서는 3단계: 피그마에서 고치기 → JSON 내보내기 → 홈페이지에 적용. 회색 칸은 그대로 복사해 Claude 에게 붙여 넣으면 됩니다.</p>
       <div class="g-apply__steps">
-        <div class="card g-apply__step"><div class="g-apply__num">1</div><h3 class="text-heading-6">피그마에서 고치기</h3><p class="text-body-2 g-muted">색 · 글자 · 간격은 1. Theme 변수, 아이콘 · 로고는 2. Element, 버튼 · 입력창 같은 부품은 3. Component 에서 고칩니다. 고친 뒤 피그마 P8 히스토리에 한 줄(날짜 · 추가/삭제/수정 · 무엇)을 적습니다.</p><div class="g-copy"><pre class="g-copy__text">2026.00.00  추가  무엇을 추가했는지 한 줄
+        <div class="card g-apply__step"><div class="g-apply__num">1</div><h3 class="text-heading-6">피그마에서 고치기</h3><p class="text-body-2 g-muted">색 · 글자 · 간격은 1. Theme 변수에서 고칩니다.
+아이콘 · 로고는 2. Element 에서 고칩니다.
+버튼 · 입력창 같은 부품은 3. Component 에서 고칩니다.
+고친 뒤 피그마 P8 히스토리에 한 줄을 적습니다.
+(날짜 · 추가/삭제/수정 · 무엇)</p><div class="g-copy"><pre class="g-copy__text">2026.00.00  추가  무엇을 추가했는지 한 줄
 2026.00.00  삭제  무엇을 지웠는지 한 줄
 2026.00.00  수정  무엇을 바꿨는지 한 줄</pre><button type="button" class="btn btn--primary btn--sm g-copy__btn">복사</button></div></div>
-        <div class="card g-apply__step"><div class="g-apply__num">2</div><h3 class="text-heading-6">JSON 내보내기 · 빌드</h3><p class="text-body-2 g-muted">디자인공통가이드 폴더에서 Claude 를 열고 아래 문장을 붙여 넣습니다. tokens.json 이 새로 나오고 CSS · 갤러리가 다시 만들어집니다.</p><div class="g-copy"><pre class="g-copy__text">피그마 딥리뉴통합디자인가이드에서 바뀐 내용을 tokens.json<b class="g-fill">(아이콘·로고는 icons/)</b>으로 다시 내보내고 빌드해줘. 갤러리와 히스토리도 같이 업데이트해줘.</pre><button type="button" class="btn btn--primary btn--sm g-copy__btn">복사</button></div></div>
-        <div class="card g-apply__step"><div class="g-apply__num">3</div><h3 class="text-heading-6">홈페이지에 적용</h3><p class="text-body-2 g-muted">적용할 홈페이지 폴더에서 Claude 를 열고 아래 문장을 붙여 넣습니다. 바꾸는 곳은 첫 줄 '프로덕트:' 뒤 한 단어뿐입니다 — 딥리뉴어블스 = deeprenewables · 솔라리스 = solarlease · 왓핀 = wattfin. 나머지 문장은 그대로 둡니다. 왓핀 사이트는 2단계 빌드 때 자동으로 바뀝니다.</p><div class="g-copy"><pre class="g-copy__text">프로덕트: solarlease
-design/design-system 에서 dist/〈위 프로덕트〉.css · layout.css · components.css · motion.css 4개를 이 프로젝트에 복사해서 연결하고, 색·글자·간격은 var(--…) 토큰만 쓰고, 부품은 components.css 클래스(.btn--primary 같은)로 맞춰 디자인을 적용해줘. 4개 파일은 고치지 말고 그대로 둬.</pre><button type="button" class="btn btn--primary btn--sm g-copy__btn">복사</button></div></div>
+        <div class="card g-apply__step"><div class="g-apply__num">2</div><h3 class="text-heading-6">JSON 내보내기 · 빌드</h3><p class="text-body-2 g-muted">디자인공통가이드 폴더에서 Claude 를 열고
+아래 문장을 붙여 넣습니다.
+tokens.json 이 새로 나오고
+CSS · 갤러리가 다시 만들어집니다.</p><div class="g-copy"><pre class="g-copy__text">피그마 딥리뉴통합디자인가이드에서 바뀐 내용을 tokens.json<b class="g-fill">(아이콘·로고는 icons/)</b>으로 다시 내보내고 빌드해줘. 갤러리와 히스토리도 같이 업데이트해줘.</pre><button type="button" class="btn btn--primary btn--sm g-copy__btn">복사</button></div></div>
+        <div class="card g-apply__step"><div class="g-apply__num">3</div><h3 class="text-heading-6">홈페이지에 적용</h3><p class="text-body-2 g-muted"><strong>파일은 모두 design-system 폴더에서 가져다 씁니다.</strong>
+홈페이지 폴더에서 Claude 를 열고
+아래 회색 칸 문장을 붙여 넣습니다.
+'프로덕트:' 뒤 한 단어만 바꿉니다.
+(deeprenewables · solarlease · wattfin)</p><ul class="g-apply__items text-body-2"><li><strong>준비 (처음 한 번)</strong>
+GitHub deepsuna/design 을 내려받아
+홈페이지 폴더와 같은 폴더 안에 나란히 둡니다.
+홈페이지 폴더 안에 넣지 않습니다.<span class="g-apply__tree">작업 폴더 (예: github)
+├─ design          ← 가이드 (내려받은 것)
+│   └─ design-system
+└─ solarlease      ← 홈페이지</span></li><li><strong>필수 — CSS 4개</strong>
+dist/〈내 프로덕트〉.css (하나만)
+layout.css
+components.css
+motion.css</li><li><strong>선택 — 아이콘 · 로고 · 이미지</strong>
+처음에는 건너뛰어도 됩니다.
+필요할 때 이 갤러리의 '아이콘 · 로고' 탭에서
+그림을 보고 고른 뒤, 이름을 Claude 에게 알려 줍니다.<span class="g-apply__tree">ic_check_c_on_20 아이콘 가져와줘</span></li><li><strong>가져가지 않음</strong>
+다른 프로덕트 CSS · .sns.css
+tokens.json · guide.json · build.mjs</li></ul><div class="g-copy"><pre class="g-copy__text">프로덕트: solarlease
+design/design-system 에서 아래 4개를 이 프로젝트에 복사해서 연결해줘.
+- dist/〈위 프로덕트〉.css
+- layout.css
+- components.css
+- motion.css
+색·글자·간격은 var(--…) 토큰만 쓰고,
+부품은 components.css 클래스(.btn--primary 같은)로 맞춰 디자인을 적용해줘.
+4개 파일은 고치지 말고 그대로 둬.</pre><button type="button" class="btn btn--primary btn--sm g-copy__btn">복사</button></div></div>
       </div>
-      <ul class="g-apply__notes text-body-2 g-muted"><li>홈페이지가 쓰는 것은 JSON 이 아니라 CSS 4개(dist/〈프로덕트〉.css · layout.css · components.css · motion.css)입니다. tokens.json · guide.json 은 가져가지 않습니다.</li><li>아이콘 · 로고가 필요하면 '아이콘 · 로고' 탭에서 SVG 를 내려받아 씁니다.</li><li>가져간 CSS · JSON 파일 맨 위에 피그마 기준 버전(예: v1.0 · 261110)이 적혀 있어, 어느 날짜의 가이드인지 바로 알 수 있습니다.</li></ul>
+      <ul class="g-apply__notes text-body-2 g-muted"><li>필수는 CSS 4개뿐입니다. design-system 폴더를 통째로 넣지 않습니다.</li><li>dist 에서는 내 프로덕트 CSS 하나만 가져갑니다. 브랜드 색 · 글자 · 간격 값이 들어 있어, 없으면 색이 나오지 않습니다.</li><li>왓핀 사이트는 2단계 빌드 때 CSS 가 자동으로 바뀝니다.</li><li>가져간 CSS · JSON 파일 맨 위에 피그마 기준 버전(예: v1.0 · 261110)이 적혀 있어, 어느 날짜의 가이드인지 바로 알 수 있습니다.</li></ul>
     </section>
 
     <section class="g-section g-apply">
@@ -5442,6 +5479,7 @@ design/design-system 에서 dist/〈위 프로덕트〉.css · layout.css · com
         <tr class="g-hist-row" data-products="common" data-formats="homepage"><td class="g-hist-date">2026-12-01</td><td class="g-hist-type"><span class="badge badge--primary">수정</span></td><td class="g-hist-text">표 활성 열 머리칸: bg/brand-subtle → 한 단계 진한 bg/brand-muted(blue/100), 값 칸은 bg/brand-subtle 그대로. 피그마 예시 표에 직접 넣은 #D6E8FF(가이드에 없는 색)를 가장 가까운 가이드 색으로 연결 · 코드 .table thead th.is-active</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">홈페이지</span></div></td></tr>
         <tr class="g-hist-row" data-products="common" data-formats="common"><td class="g-hist-date">2026-12-01</td><td class="g-hist-type"><span class="badge badge--success">추가</span></td><td class="g-hist-text">120px 3D 아이콘 32종 — 영업자(sales) · 관리자(manager) · 공사장(construction) · 안전관리자(safety) · 작업자(worker) × 기본 · mint · peach · lavender · lemon · rose, 해(sun) · 해+구름(suncloud)은 모든 색이 같아 기본 1종씩. lemon 은 안전모 · 가방 잠금쇠 · 크레인 고리를 은색으로. 아이콘 383종</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">모든 포맷</span></div></td></tr>
         <tr class="g-hist-row" data-products="common" data-formats="homepage"><td class="g-hist-date">2026-12-02</td><td class="g-hist-type"><span class="badge badge--primary">수정</span></td><td class="g-hist-text">카드 그림자 규칙 수정: 흰 배경 위 색 면 카드(회색 면 .card--subtle · 연한 파란 면 .card--brand-subtle)는 그림자 없음 — 면 색만으로 바탕과 구분(전 12-01: 둘 다 shadow/sm 유지). 같은 묶음 안에서는 둘 다 같게(이제 둘 다 없음). 피그마 Card Variant=Subtle · Brand-Subtle(Section=White) 그림자 제거. 적용: 솔라리스 함께하기 '함께하면 좋은 점' · 시공사 '업무 범위'</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">홈페이지</span></div></td></tr>
+        <tr class="g-hist-row" data-products="common" data-formats="homepage"><td class="g-hist-date">2026-12-01</td><td class="g-hist-type"><span class="badge badge--primary">수정</span></td><td class="g-hist-text">적용 방법 3단계 안내 보강: 준비(design 저장소를 홈페이지 폴더 옆에 내려받기) · 필수(CSS 4개, dist 에서는 내 프로덕트 CSS 하나만) · 선택(icons · images 는 쓰는 것만) · 가져가지 않음(다른 프로덕트 CSS · .sns.css · JSON · build.mjs)으로 나눠 줄바꿈해 적음</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">홈페이지</span></div></td></tr>
       </table></div>
     </section>
     <section class="g-section">
