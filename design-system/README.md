@@ -9,7 +9,7 @@
 
 | 파일 | 누가 고치나 | 설명 |
 |---|---|---|
-| `tokens.json` | 피그마에서 내보냄 | **값의 원본.** 피그마 변수(Primitives · Brand · Format · Theme) + 텍스트·그림자 스타일. 모드별 값과 참조 경로. 손으로 고치지 않음 |
+| `tokens.json` | 피그마에서 내보냄 | **값의 원본.** 피그마 변수(Primitives · Brand · Format · Theme) + 텍스트·그림자 스타일. 모드별 값과 참조 경로. 손으로 고치지 않음. 맨 위 `$usage`(사용법 — 쓰기 전에 프로덕트 · 포맷을 먼저 물어볼 것)와 맨 아래 `$components`(부품 CSS 원문)는 빌드가 자동으로 채운다(2026-12-10 — 이 파일만 가져가 쓰는 사람용. 피그마에서 다시 내보내 빠져도 빌드하면 다시 들어간다) |
 | `icons/` | 피그마에서 내보냄 | 피그마 2. Element › Icon(`180:1242`)의 아이콘 SVG(`<크기>/<이름>_<크기>.svg`) + 목록 `icons.json`, Icon_Logo(`197:1838`)의 로고 SVG(`logo/<이름>.svg`) + 목록 `logos.json`. 손으로 고치지 않음 |
 | ↳ 비트맵 로고 | 내보낸 뒤 한 번 변환 | 피그마에 벡터가 아닌 **이미지(PNG) 채우기**로 들어 있는 로고(H에너지 · 화웨이 · 수협 · 에스와이전기)는 피그마가 `<rect fill="url(#pattern)">` + `<pattern><use transform="scale(1/가로 1/세로)">` 로 내보낸다. 축척값이 반올림되어 타일이 0.001% 모자라 가장자리에 옆 타일 조각(검은 선)이 비친다. 다시 내보내면 `pattern` · `defs` 를 걷어내고 같은 자리 · 크기에 `<image x y width height preserveAspectRatio="none" xlink:href="data:…">` 하나로 바꾼다 (2026-11-23). 그림(PNG) 자체는 그대로 |
 | `images/` | 피그마에서 내보냄 | 피그마 2. Element › Image(`4006:9`)의 비트맵 이미지 PNG(`<이름>.png` 1x · `<이름>@2x.png` 2x) + 목록 `images.json`. 벡터가 아닌 그림(인물 · 3D 렌더 등)을 둔다. 손으로 고치지 않음 (2026-11-27) |
@@ -66,7 +66,7 @@ open design/gallery/index.html
 
 ## 실제 화면에 적용하는 방법
 
-**가져가는 것은 파일 4개뿐**: `dist/<프로덕트>.css`(값, 프로덕트당 1개) · `layout.css` · `components.css` · `motion.css`. 아이콘·로고는 `icons/` 에서 쓸 SVG 만. `tokens.json`(값 원본) · `guide.json`(구성표) · `build.mjs` · 갤러리는 가져가지 않는다 — 홈페이지가 쓰는 것은 JSON 이 아니라 그것으로 만든 CSS 다.
+**가져가는 것은 파일 4개뿐**: `dist/<프로덕트>.css`(값, 프로덕트당 1개) · `layout.css` · `components.css` · `motion.css`. 아이콘·로고는 `icons/` 에서 쓸 SVG 만. `tokens.json`(값 원본) · `guide.json`(구성표) · `build.mjs` · 갤러리는 가져가지 않는다 — 홈페이지가 쓰는 것은 JSON 이 아니라 그것으로 만든 CSS 다. 그래도 `tokens.json` 만 가져가는 경우를 위해 파일 안에 사용법(`$usage`)과 부품 규격(`$components`)을 넣어 둔다. `$usage` 글은 `build.mjs` 맨 위에서 고친다.
 
 Claude 에게 시키는 말(예): "`design-system` 에서 `dist/solarlease.css · layout.css · components.css · motion.css` 를 이 프로젝트에 복사해서 연결하고, 색·글자·간격은 `var(--…)` 토큰만, 부품은 `components.css` 클래스(`.btn--primary` 같은)로 맞춰 디자인을 적용해줘. 4개 파일은 고치지 말고 그대로 둬."
 

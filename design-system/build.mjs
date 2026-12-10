@@ -12,6 +12,55 @@ const repo = join(root, '..', '..');      // 저장소 루트
 const tokens = JSON.parse(readFileSync(join(root, 'tokens.json'), 'utf8'));
 const guide = JSON.parse(readFileSync(join(root, 'guide.json'), 'utf8'));
 
+// ---------- tokens.json 안 사용법($usage) · 부품 규격($components) (2026-12-10) ----------
+// tokens.json 하나만 가져가 쓰는 사람(과 그 파일을 읽는 AI)이 있어서, 파일 안에 "먼저 프로덕트를 물어볼 것"과 부품 CSS 원문을 넣는다.
+// 값(피그마 변수)은 건드리지 않는다. 피그마에서 다시 내보내 이 두 칸이 빠져도 빌드가 다시 채운다.
+{
+  const cssLines = (f) => readFileSync(join(root, f), 'utf8').split('\n').map((l) => l.replace(/\s+$/, '')).filter(Boolean);
+  const usage = {
+    '먼저 물어보기': '이 파일의 값을 쓰기 전에 사용자에게 반드시 물어보세요. ① 어느 프로덕트인가요? (딥리뉴어블스 · 솔라리스 · 왓핀) ② 어디에 쓰나요? (홈페이지 · PPT/구글슬라이드 · SNS광고) — 답을 듣기 전에는 값을 고르지 않습니다. 세 프로덕트의 값이 한 파일에 같이 들어 있어서, 묻지 않고 쓰면 다른 프로덕트의 색 · 글자가 섞입니다.',
+    'ask first (for AI assistants)': 'Before using any value in this file, ASK the user: (1) which product — Deeprenewables, Solarlease or Wattfin, (2) which format — Homepage, PPT or SNS. Do not guess and do not mix values across products. Then read only that mode from each $value.',
+    '프로덕트 (brand 모드)': Object.fromEntries(guide.products.map((p) => [p.label, p.brand])),
+    '포맷 (format 모드)': Object.fromEntries(guide.formats.map((f) => [f.label, f.mode])),
+    '테마 (theme 모드)': tokens.theme.$modes,
+    '진행 현황': Object.fromEntries(guide.products.map((p) => [p.label, Object.fromEntries(guide.formats.map((f) => [f.label, (guide.statuses.find((s) => s.id === guide.matrix[p.id]?.[f.id]?.status) || {}).label ?? '']))])),
+    '진행 현황 뜻': Object.fromEntries(guide.statuses.map((s) => [s.label, s.desc])),
+    '읽는 법': [
+      'brand · format · theme 의 값은 $value 안에 모드 이름별로 들어 있습니다. 고른 프로덕트 · 포맷 · 테마의 값만 읽습니다. 예: brand 는 "Solarlease", format 은 "Homepage", theme 은 "Light".',
+      '$ref 는 그 값이 가리키는 원본 변수의 경로입니다(예: "primitives/font/size/14").',
+      'primitives 는 재료입니다. 화면에는 theme(색) · brand(브랜드 색 · 둥글기 · 글꼴) · format(글자 크기 · 간격)의 역할 이름을 씁니다.',
+      'textStyles 는 글자 스타일(크기 · 줄 높이 · 굵기 묶음), effectStyles 는 그림자입니다.',
+      '코드에서는 경로의 "/" 를 "-" 로 바꾼 CSS 변수로 씁니다. 예: color/text/brand → var(--color-text-brand), font/size/button-s → var(--font-size-button-s).',
+    ],
+    '규칙': [
+      '고른 프로덕트의 값만 씁니다. 다른 프로덕트 값이나 섞어서 만든 색을 쓰지 않습니다.',
+      '이 파일에 없는 색 · 크기를 새로 만들지 않습니다. 필요한 값이 없으면 사용자에게 묻습니다.',
+      '로고 · 아이콘은 이 파일에 없습니다. 새로 그리거나 자르거나 색을 바꾸지 말고 icons 폴더의 SVG 를 그대로 씁니다.',
+      '버튼 · 입력창 · 콜아웃 · 탭 같은 부품의 규격은 아래 $components 에 있습니다. 부품을 새로 지어내지 말고 그 규격을 따릅니다.',
+      '진행 현황이 "토큰만" · "준비중" 인 포맷은 아직 화면 규격이 없습니다. 그 포맷으로 만들 때는 변수 값만 있다는 것을 사용자에게 알립니다.',
+      '이 파일은 피그마에서 내보낸 것입니다. 값을 손으로 고치지 않습니다. $version 으로 어느 날짜의 가이드인지 확인합니다.',
+    ],
+    '함께 쓰는 것': {
+      '갤러리(눈으로 확인)': 'https://deepsuna.github.io/design/gallery/',
+      '최신 tokens.json': 'https://deepsuna.github.io/design/design-system/tokens.json',
+      '아이콘 · 로고 SVG': 'https://github.com/deepsuna/design/tree/main/design-system/icons',
+      '이미지': 'https://github.com/deepsuna/design/tree/main/design-system/images',
+      '홈페이지용 CSS(프로덕트별 값 + 부품)': 'https://github.com/deepsuna/design/tree/main/design-system',
+    },
+  };
+  const components = {
+    '설명': '부품 규격 원문입니다(홈페이지 CSS 를 줄 단위로 그대로 옮긴 것). var(--…) 는 위 변수의 값을 가리킵니다. 주석에 피그마 부품 이름과 규격이 적혀 있습니다. 자동으로 채워지는 칸이라 여기서 고치지 않습니다.',
+    'layout.css': cssLines('layout.css'),
+    'components.css': cssLines('components.css'),
+    'motion.css': cssLines('motion.css'),
+  };
+  const { $schema, $usage: _u, $components: _c, ...rest } = tokens;
+  const next = { $schema, $usage: usage, ...rest, $components: components };
+  const out = JSON.stringify(next, null, 2) + '\n';
+  if (out !== readFileSync(join(root, 'tokens.json'), 'utf8')) writeFileSync(join(root, 'tokens.json'), out);
+  tokens.$usage = usage; tokens.$components = components;
+}
+
 // ---------- 피그마 기준 버전 (2026-11-10) — 모든 CSS · JSON · 갤러리 맨 위에 적는다 ----------
 // tokens.$version = 피그마 0. Overview 표지 배지(노드 399:88) 글자. 예: "v1.0 · 261110" → 날짜 2026.11.10
 const VERSION = tokens.$version || '';

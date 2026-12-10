@@ -1448,6 +1448,19 @@
         "homepage"
       ],
       "text": "버튼 Size=S(높이 32) 글자를 15/21 → 14/20 으로 — 머티리얼 XS 버튼(32 · 글자 14/20)과 같게. 피그마 Format 변수 font/size/button-s · font/line-height/button-s(= 14 · 20) 와 글자 스타일 button-s/Bold 를 새로 만들어 Solid · Ghost · Ghost_gray Size=S 10개와 Input/Inner 안 작은 버튼에 적용(높이 32 · 좌우 8 · 아이콘 16 · 둥글기 4 그대로). label-1(15/21)은 입력창 라벨 등에 그대로. 코드 .btn--xs = button-s"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "추가",
+      "products": [
+        "common"
+      ],
+      "formats": [
+        "homepage",
+        "ppt",
+        "sns"
+      ],
+      "text": "tokens.json 하나만 가져가도 쓸 수 있게 파일 안에 사용법($usage)과 부품 규격($components)을 넣음 — 맨 위에 \"쓰기 전에 어느 프로덕트 · 어느 포맷인지 먼저 물어볼 것\"(세 프로덕트 값이 한 파일에 있어 섞이지 않게), 읽는 법 · 규칙 · 진행 현황 · 아이콘/갤러리 주소. 맨 아래에 layout · components · motion CSS 원문. 값(피그마 변수)은 그대로이고 두 칸은 빌드가 자동으로 채움"
     }
   ],
   "apply": {
