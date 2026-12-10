@@ -255,6 +255,12 @@ const typeRows = (mode) => TYPE_STEPS.map((s) => {
   return `<div class="g-type-row"><code class="text-caption-1 g-muted">${s} · ${WEIGHTS[s].join('/')} · ${size}</code><div>${WEIGHTS[s].map((w) => `<p class="text-${s} font-${w}">에너지와 금융을 연결합니다 Aa 123</p>`).join('')}</div></div>`;
 }).join('\n');
 const swatches = COLOR_TOKENS.map((t) => `<div class="g-swatch"><span class="g-swatch__chip" style="background:var(--color-${t.replace(/\//g, '-')})"></span><code class="text-caption-1">${t}</code><code class="text-caption-2 g-muted" data-token="${t}"></code></div>`).join('\n');
+// 콜아웃 사용 예 — 프로덕트마다 (피그마 3. Component › Callout › 사용 예 Brand=…, 2026-12-09). 갤러리에서 고른 프로덕트 것만 보인다 (data-only-product)
+const CALLOUT_USES = [
+  { product: 'deeprenewables', one: '메시지를 보내지 못했어요.<br>잠시 후 다시 시도해 주세요.', twoTitle: '문의가 접수됐어요', twoBody: '담당자가 내용을 확인한 뒤 연락드려요.', threeTitle: '함께 일할 동료를 찾고 있어요', threeBody: '지금 채용 중인 자리와 지원 방법을 확인해 보세요.', b1: '채용 공고 보기', b2: '회사 소개' },
+  { product: 'solarlease', one: '이미 접수된 번호예요.<br>담당자가 곧 연락드려요.', twoTitle: '무료 검토 신청이 접수됐어요', twoBody: '담당자가 지붕을 먼저 확인한 뒤 연락드려요.', threeTitle: '우리 지붕 임대료가 궁금하세요?', threeBody: '주소만 넣으면 지붕 면적으로 예상 임대료를 계산해 드려요. 궁금한 점은 상담으로 물어보세요.', b1: '임대료 계산하기', b2: '카카오톡 상담' },
+  { product: 'wattfin', one: '본인인증을 마치지 않았어요.<br>다시 시도해 주세요.', twoTitle: '본인인증이 끝났어요', twoBody: '만 19세 이상인 것은 본인인증으로 확인했어요.', threeTitle: '다음 단계는 조합원 가입이에요', threeBody: '정관 확인, 가입신청서 서명, 계좌 인증을 마치고 출자금을 입금하면, 담당자의 가입 승인을 거쳐 조합원이 돼요. 상품 가입은 조합원이 된 뒤에 할 수 있어요.', b1: '상품 둘러보기', b2: '조합원 가입하기' },
+];
 const brandStyles = PRODUCTS.map((p) => `<style data-brand="${p.id}"${p.id === guide.default.product ? '' : ' media="not all"'}>\n${dist[p.brand]}\n${CHANNELS.map((c) => distChannel[`${p.brand}/${c}`]).join('\n')}\n</style>`).join('\n');
 
 // ---------- 포맷 탭 (PPT · SNS) — 화면 요소 준비중. 피그마 Format 변수를 웹 포맷(홈페이지)과 비교하고 그 값으로 글자를 그린다 ----------
@@ -411,8 +417,8 @@ ${LOGOS.groups.map((g, n) => `    <section class="g-section g-icon-sec g-icon-se
     </div>
 ${IMAGES.images.length ? `    <div id="icon-image" class="g-icon-logos">
 ${IMAGES.groups.map((g) => `    <section class="g-section g-icon-sec g-icon-sec--logo g-icon-sec--image">
-      <h3 class="text-heading-5">${g.label} <small class="text-body-2 g-muted">${g.count}개 · ${LABEL[g.product] || '공통'} · 피그마 <a href="${figmaNode('images')}" target="_blank" rel="noreferrer">2. Element › Image</a></small></h3>
-      <p class="text-body-2 g-muted">${IMAGES.namingRule}</p>
+      <h3 class="text-heading-5">${g.label} <small class="text-body-2 g-muted">${g.count}개 · ${LABEL[g.product] || '공통'} · 피그마 <a href="${figmaNode(g.node || 'images')}" target="_blank" rel="noreferrer">${g.nodeLabel || '2. Element › Image'}</a></small></h3>
+      <p class="text-body-2 g-muted">${g.note || IMAGES.namingRule}</p>
       <div class="g-icon-grid">
         ${IMAGES.images.filter((l) => l.group === g.label).map(imageCard).join('\n        ')}
       </div>
@@ -553,6 +559,10 @@ ${fmtCss}
 .g-note { margin-top: calc(-1 * var(--spacing-xs)); }
 .g-muted { color: var(--color-text-tertiary); }
 .g-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); }
+.g-tabmenu { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); margin-top: var(--spacing-md); } /* 탭 메뉴 1~3단계 예시 (2026-12-07) */
+.g-tabmenu__item { display: flex; flex-direction: column; gap: var(--spacing-xs); width: 360px; max-width: 100%; }
+.g-tabmenu__screen { padding-bottom: var(--spacing-md); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); background: var(--color-bg-default); overflow: hidden; }
+${PRODUCTS.map((p) => `html:not([data-product="${p.id}"]) [data-only-product="${p.id}"]`).join(',\n')} { display: none; } /* 프로덕트별 예시 — 고른 프로덕트 것만 (2026-12-09) */
 .g-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-md); }
 .g-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-md); }
 .g-form { display: flex; flex-direction: column; gap: var(--spacing-md); padding: 0; }
@@ -690,14 +700,22 @@ ${SPEC_TYPE.map(([k, a, b, c, d]) => `            <tr><td>${k}</td><td>${a}</td>
     </section>
 
     <section class="g-section">
-      <h2 class="text-heading-4">4. 콜아웃</h2><p class="text-body-2 g-muted g-note">.callout + --info --tip --warn --error --point</p>
-      <div class="g-grid-2">
-        <div class="callout callout--info"><div><span class="callout__title">안내</span>세후 수익률은 금리 변동에 따라 달라질 수 있습니다.</div></div>
-        <div class="callout callout--tip"><div><span class="callout__title">팁</span>출자와 납입을 한 번에 이체하면 수수료가 없습니다.</div></div>
-        <div class="callout callout--warn"><div><span class="callout__title">주의</span>본인인증 후 24시간 안에 계약을 완료해 주세요.</div></div>
-        <div class="callout callout--error"><div><span class="callout__title">오류</span>계좌 정보를 확인할 수 없습니다.</div></div>
-        <div class="callout callout--point"><div><span class="callout__title">포인트</span>이번 달 모집 마감 D-3</div></div>
+      <h2 class="text-heading-4">4. 콜아웃</h2><p class="text-body-2 g-muted g-note">.callout + --info --tip --warn --error --point --gray · 선 없음 · 아이콘 없음 · 글 가운데 정렬 · 둥글기 radius/callout(8) · 면은 연한 파랑으로 통일, 회색(--gray)은 필요할 때 · 제목(.callout__title)은 있어도 없어도 됩니다</p>
+      <div class="g-grid-2" id="callout">
+        <div class="callout callout--info"><div><span class="callout__title">안내</span>입력한 정보는 상담 안내에만 사용합니다.</div></div>
+        <div class="callout callout--tip"><div><span class="callout__title">팁</span>자주 묻는 질문에서 먼저 답을 찾아 보세요.</div></div>
+        <div class="callout callout--warn"><div><span class="callout__title">주의</span>본인인증 후 24시간 안에 완료해 주세요.</div></div>
+        <div class="callout callout--error"><div><span class="callout__title">오류</span>정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div></div>
+        <div class="callout callout--point"><div><span class="callout__title">포인트</span>이번 달 접수 마감 D-3</div></div>
+        <div class="callout callout--gray"><div><span class="callout__title">참고</span>필요할 때 쓰는 회색 바탕 설명 상자입니다.</div></div>
       </div>
+      <p class="text-body-2 g-muted g-note">세 프로덕트가 같은 부품을 씁니다 — 위에서 프로덕트를 바꾸면 버튼 · 라벨 색이 그 브랜드 색으로 바뀌고, 아래 사용 예도 그 프로덕트 것으로 바뀝니다 (피그마 Callout › 사용 예 Brand=Solarlease · Wattfin · Deeprenewables)</p>
+      <p class="text-body-2 g-muted g-note">사용 예 — ① 제목 없음 · ② 본문 안 '라벨 값' 줄(라벨 .callout__label = 굵게 + 브랜드 글자색, 값 .callout__value = 굵게 + 기본 글자색) · ③ 버튼 있는 형태(.callout__actions — 문장 아래 12 · 버튼 사이 8 · 가운데, 버튼은 한 단계 작은 .btn--md 40)</p>
+${CALLOUT_USES.map((u) => `      <div class="g-grid-2" id="callout-plain-${u.product}" data-only-product="${u.product}">
+        <div class="callout callout--error"><div>${u.one}</div></div>
+        <div class="callout callout--info"><div><span class="callout__title">${u.twoTitle}</span><span class="callout__label">이름</span> <b class="callout__value">김디자</b><br><span class="callout__label">휴대폰 번호</span> <b class="callout__value">010-9876-5432</b><br>${u.twoBody}</div></div>
+        <div class="callout callout--info"><div><span class="callout__title">${u.threeTitle}</span>${u.threeBody}<div class="callout__actions"><a class="btn btn--primary btn--md" href="#callout">${u.b1}</a><a class="btn btn--secondary btn--md" href="#callout">${u.b2}</a></div></div></div>
+      </div>`).join('\n')}
     </section>
 
     <section class="g-section">
@@ -732,6 +750,8 @@ ${SPEC_TYPE.map(([k, a, b, c, d]) => `            <tr><td>${k}</td><td>${a}</td>
         <div class="segment" role="group"><button class="segment__item" aria-pressed="true">검토 신청 <span class="badge badge--success">추천</span></button><button class="segment__item">간편조회</button></div>
         <div class="tabs" role="tablist"><button class="tab" aria-selected="true">탭 이름</button><button class="tab">탭 이름</button><button class="tab" disabled>탭 이름</button></div>
       </div>
+      <h3 class="text-heading-6" style="margin-top:var(--spacing-xl)">탭 메뉴 1~3단계</h3><p class="text-body-2 g-muted">.tab-menu 안에 1단계 .tabs .tab → 2단계 .tabs-sub .tab-sub (회색 바탕) → 3단계 .chips.chips--scroll .chip--outline · 메뉴가 넘치면 좌우로 밀기 (피그마 Segment › Tab 메뉴 (1~3단계) · Tab Sub Item · Chip Outline)</p>
+      <div class="g-tabmenu"><div class="g-tabmenu__item"><p class="text-caption-1 g-muted">① 1단계만</p><div class="g-tabmenu__screen tab-menu"><div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">내 투자</button><button class="tab" role="tab" aria-selected="false">계약</button><button class="tab" role="tab" aria-selected="false">정산</button></div></div></div><div class="g-tabmenu__item"><p class="text-caption-1 g-muted">② 1단계 + 2단계</p><div class="g-tabmenu__screen tab-menu"><div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">내 투자</button><button class="tab" role="tab" aria-selected="false">계약</button><button class="tab" role="tab" aria-selected="false">정산</button></div><div class="tabs-sub" role="tablist"><button class="tab-sub" role="tab" aria-selected="true">진행 중</button><button class="tab-sub" role="tab" aria-selected="false">완료</button><button class="tab-sub" role="tab" aria-selected="false">취소</button></div></div></div><div class="g-tabmenu__item"><p class="text-caption-1 g-muted">③ 1단계 + 2단계 + 3단계</p><div class="g-tabmenu__screen tab-menu"><div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">내 투자</button><button class="tab" role="tab" aria-selected="false">계약</button><button class="tab" role="tab" aria-selected="false">정산</button></div><div class="tabs-sub" role="tablist"><button class="tab-sub" role="tab" aria-selected="true">진행 중</button><button class="tab-sub" role="tab" aria-selected="false">완료</button><button class="tab-sub" role="tab" aria-selected="false">취소</button></div><div class="chips chips--scroll"><button class="chip chip--outline is-active">전체</button><button class="chip chip--outline">1개월</button><button class="chip chip--outline">3개월</button><button class="chip chip--outline">1년</button></div></div></div><div class="g-tabmenu__item"><p class="text-caption-1 g-muted">④ 메뉴가 많을 때 → 좌우로 밀기</p><div class="g-tabmenu__screen tab-menu"><div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">내 투자</button><button class="tab" role="tab" aria-selected="false">계약</button><button class="tab" role="tab" aria-selected="false">정산</button><button class="tab" role="tab" aria-selected="false">조합 가입</button><button class="tab" role="tab" aria-selected="false">서류</button><button class="tab" role="tab" aria-selected="false">알림</button></div><div class="tabs-sub" role="tablist"><button class="tab-sub" role="tab" aria-selected="true">진행 중</button><button class="tab-sub" role="tab" aria-selected="false">완료</button><button class="tab-sub" role="tab" aria-selected="false">취소</button><button class="tab-sub" role="tab" aria-selected="false">대기</button><button class="tab-sub" role="tab" aria-selected="false">보류</button><button class="tab-sub" role="tab" aria-selected="false">만료</button><button class="tab-sub" role="tab" aria-selected="false">해지</button><button class="tab-sub" role="tab" aria-selected="false">반려</button></div><div class="chips chips--scroll"><button class="chip chip--outline is-active">전체</button><button class="chip chip--outline">1개월</button><button class="chip chip--outline">3개월</button><button class="chip chip--outline">6개월</button><button class="chip chip--outline">1년</button><button class="chip chip--outline">3년</button><button class="chip chip--outline">직접 설정</button></div></div></div></div>
       <nav class="pagination" aria-label="페이지"><button class="pagination__arrow pagination__arrow--prev" disabled aria-label="이전"></button><a class="pagination__page" aria-current="page" href="#">1</a><a class="pagination__page" href="#">2</a><a class="pagination__page" href="#">3</a><a class="pagination__page" href="#">4</a><a class="pagination__page" href="#">5</a><button class="pagination__arrow pagination__arrow--next" aria-label="다음"></button></nav>
     </section>
 
@@ -801,7 +821,7 @@ ${swatches}
   var view = pick(VIEWS, q.get('view'), 'guide');
   function setView(v) { view = v; html.setAttribute('data-view', v); }
   function setBrand(b) {
-    brand = b;
+    brand = b; html.setAttribute('data-product', b);
     document.querySelectorAll('style[data-brand]').forEach(function (s) { if (s.dataset.brand === b) s.removeAttribute('media'); else s.setAttribute('media', 'not all'); });
   }
   // 지금 상태를 주소에 남긴다 — 주소를 복사하면 같은 화면이 열린다 (브라우저가 막으면 무시)
@@ -869,6 +889,7 @@ ${swatches}
     var bin = atob(img.src.slice(img.src.indexOf(',') + 1));
     return new TextDecoder().decode(Uint8Array.from(bin, function (ch) { return ch.charCodeAt(0); }));
   }
+  document.querySelectorAll('.g-tabmenu .tab, .g-tabmenu .tab-sub, .g-tabmenu .chip').forEach(function (b) { b.addEventListener('click', function () { b.parentNode.querySelectorAll(':scope > *').forEach(function (x) { x.setAttribute('aria-selected', 'false'); x.classList.remove('is-active'); }); if (b.classList.contains('chip')) { b.classList.add('is-active'); b.removeAttribute('aria-selected'); } else b.setAttribute('aria-selected', 'true'); b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }); });
   document.querySelectorAll('.chip[data-bg]').forEach(function (c) { c.addEventListener('click', function () { iconBg = c.dataset.bg; iconUi(); }); });
   document.querySelectorAll('.chip[data-pngscale]').forEach(function (c) { c.addEventListener('click', function () { pngScale = +c.dataset.pngscale; iconUi(); }); });
   document.querySelector('.g-icon-search').addEventListener('input', iconFilter);

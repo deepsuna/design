@@ -44,7 +44,7 @@
 .btn--secondary:disabled, .btn--secondary[aria-disabled="true"],
 .btn--ghost-gray:disabled, .btn--ghost-gray[aria-disabled="true"] { background: var(--color-bg-default); color: var(--color-text-disabled-subtle); border-color: var(--color-text-disabled-subtle); }
 .btn--text:disabled, .btn--text[aria-disabled="true"] { background: transparent; color: var(--color-text-disabled-subtle); }   /* 텍스트 버튼은 상자 없이 글자만 흐리게 — 피그마 Text 에는 Disabled 상태가 없어 Ghost 비활성 글자색을 따름 */
-.btn--xs { height: var(--spacing-32); padding-inline: var(--spacing-xs); border-radius: var(--radius-control-small); font-size: var(--font-size-label-1); }   /* 피그마 Button Size=S: 높이 32 · 좌우 8 · 둥글기 4 · label-1/Bold (2026-10-19) */
+.btn--xs { height: var(--spacing-32); padding-inline: var(--spacing-xs); border-radius: var(--radius-control-small); font-size: var(--font-size-button-s); line-height: var(--font-line-height-button-s); }   /* 피그마 Button Size=S: 높이 32 · 좌우 8 · 둥글기 4 · 글자 button-s/Bold 14/20 (2026-12-10 — 머티리얼 XS 버튼(32)과 같은 글자. 전: label-1 15/21) */
 .btn--sm { height: 36px; padding-inline: var(--spacing-md); font-size: var(--font-size-body-2); }
 .btn--md { height: var(--control-height-sm); }   /* 피그마 Button Size=40: 높이 40 (control/height-sm) · 좌우 24 · 글자 16 Bold — 기본(48) 보다 한 단계 낮은 버튼 (2026-11-06) */
 .btn--lg { height: var(--control-height); padding-inline: var(--spacing-lg); }   /* 피그마 Button Size=56: 입력창과 같은 높이 (control/height), 좌우 24 */
@@ -61,7 +61,9 @@
   border-radius: var(--radius-card); padding: var(--spacing-lg);   /* radius/card = 16 (피그마 05 Radius · 2026-10-08 확정) */
   border: 1px solid var(--color-border-elevation); box-shadow: 0 1px 4px 0 var(--color-shadow-sm);   /* Default = shadow/sm. 다크는 테두리 */
 }
-.card--outlined { border-color: var(--color-border-default); box-shadow: none; }
+/* 왓핀 기본 카드 = Outlined (2026-12-02): 왓핀(<html data-brand="wattfin">)에서는 변형을 붙이지 않은 .card 가 Outlined 와 같다 — 흰 면 · 테두리 border/card · 그림자 없음.
+ *   다른 브랜드의 기본은 그대로 그림자 shadow/sm. :where() 로 특정도를 .card 와 같게 둬서 아래 변형(Subtle · Brand-Subtle · Emphasis)과 회색 · 파란 구역 규칙은 그대로 적용된다 */
+.card--outlined, :where([data-brand="wattfin"]) .card { border-color: var(--color-border-default); box-shadow: none; }
 .card--subtle { background: var(--color-bg-subtle); border-color: transparent; }
 /* 색 면 카드 (2026-12-01 · 12-02 수정): 흰 배경 위에 놓인 색 면 카드 — 회색 면(.card--subtle) · 연한 파란 면(.card--brand-subtle) — 는 그림자 없음. 면 색만으로 바탕과 구분된다.
  *   (전 12-01: 둘 다 shadow/sm 유지) 같은 묶음 안에서 한쪽만 그림자가 있으면 안 된다는 원칙은 그대로 — 이제 둘 다 없음. 예: 솔라리스 파트너 페이지 '업무 범위'의 회색 카드 줄 · 파란 카드 줄 */
@@ -123,13 +125,24 @@ textarea.input { height: auto; min-height: 180px; padding-block: var(--spacing-m
 .switch[aria-checked="true"]::after { transform: translateX(20px); }
 
 /* ---------- 콜아웃 ---------- */
-.callout { display: flex; gap: var(--spacing-sm); padding: var(--spacing-md); border-radius: var(--radius-md); font-size: var(--font-size-body-2); line-height: var(--font-line-height-body-2); color: var(--color-text-primary); border: 1px solid transparent; }
-.callout--info { background: var(--color-bg-brand-subtle); border-color: var(--color-border-brand); }
-.callout--tip { background: var(--color-bg-success-subtle); }
-.callout--warn { background: var(--color-bg-warning-subtle); }
-.callout--error { background: var(--color-bg-error-subtle); color: var(--color-text-error); }
-.callout--point { background: var(--color-brand-accent); color: var(--color-text-on-point); }
-.callout__title { font-weight: var(--font-weight-bold); display: block; margin-bottom: var(--spacing-xxs); }
+/* 2026-12-02 디자인팀: 콜아웃은 선 없이(안내 Info 의 border/brand 선 삭제 — 전에는 모든 콜아웃이 1px 투명 테두리) · 글 가운데 정렬 · 제목 있는 형태(.callout__title) · 없는 형태 둘 다 쓴다(피그마 Show Title 켬 · 끔) · 아이콘 없음
+ *   둥글기는 radius/callout = 모든 브랜드 radius/sm 8 (같은 날 12 로 통일했다가 디자인팀 요청으로 8. 처음엔 왓핀 8 · 다른 브랜드 12) */
+.callout { display: flex; justify-content: center; gap: var(--spacing-sm); padding: var(--spacing-md); border-radius: var(--radius-callout); font-size: var(--font-size-body-2); line-height: var(--font-line-height-body-2); color: var(--color-text-primary); text-align: center; }
+/* 면 · 글자색 (2026-12-02 디자인팀): 안내 · 팁 · 주의 · 오류 · 포인트 모두 안내와 같은 연한 파랑 bg/brand-subtle + text/primary 로 통일.
+ *   전: 팁 success-subtle · 주의 warning-subtle · 오류 error-subtle + 글자 text/error · 포인트 brand/accent + 글자 text/on-point. 종류 이름(클래스)은 그대로 둔다.
+ *   회색 .callout--gray = bg/subtle + text/primary (필요할 때 — 피그마 Callout Type=Gray) */
+.callout--info, .callout--tip, .callout--warn, .callout--error, .callout--point { background: var(--color-bg-brand-subtle); }
+.callout--gray { background: var(--color-bg-subtle); }
+/* 제목 = 피그마 Callout Title heading-6/Bold 16/24 (2026-12-04 디자인팀: 코드만 본문 크기 14 였던 것을 피그마에 맞춤 — 버튼 있는 형태에서 버튼 글자 16 보다 제목이 작아 버튼이 커 보였다) */
+.callout__title { font-weight: var(--font-weight-bold); font-size: var(--font-size-heading-6); line-height: var(--font-line-height-heading-6); display: block; margin-bottom: var(--spacing-xxs); }
+/* 아이콘 없음 (2026-12-04 디자인팀: 콜아웃에 아이콘은 쓰지 않는다 — 12-02 에 넣은 .callout__icon(Icon/36/ic_notice) · 피그마 Show Icon 속성 삭제) */
+/* 본문 안 '라벨 값' 줄 (2026-12-04 디자인팀 · 피그마 Callout 사용 예 — 회원가입 본인인증 완료): 라벨 = Bold · text/brand, 값 = Bold · text/primary.
+ *   <p><span class="callout__label">이름</span> <b class="callout__value">김디자</b></p> — 라벨은 브랜드 색으로 눈에 띄게, 값은 굵은 기본 글자색 */
+.callout__label { font-weight: var(--font-weight-bold); color: var(--color-text-brand); }
+.callout__value { font-weight: var(--font-weight-bold); color: var(--color-text-primary); }
+/* 버튼 있는 형태 (2026-12-04 디자인팀 · 피그마 Callout 사용 예 ③ — 왓핀 메인 '다음 단계' 띠): 문장 아래 12(spacing/sm)에 버튼 줄 · 버튼 사이 8(spacing/xs) · 모두 가운데.
+ *   버튼은 Size=40(.btn--md) — Solid(.btn--primary) + Ghost(.btn--secondary). <div class="callout__actions"><a class="btn btn--primary btn--md">…</a> …</div> */
+.callout__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-xs); margin-top: var(--spacing-sm); }
 
 /* ---------- 표 (피그마 3. Component › Table · Table/Cell) (2026-12-01) ----------
  *   .table-wrap > .table. 바깥 테두리 · 칸 선 1px · radius/card. 칸 글은 한 줄(피그마 칸처럼) — 넘치면 .table-wrap 안에서 가로 스크롤.
@@ -147,6 +160,12 @@ textarea.input { height: auto; min-height: 180px; padding-block: var(--spacing-m
 .table-wrap--border-default { --table-border: var(--color-border-default); }
 .table tr > :first-child { border-left: 0; }
 .table > :first-child > tr:first-child > * { border-top: 0; }
+/* 네 모서리 칸도 둥글게 (2026-12-10) — 칸은 네모라 그 바탕(머리칸 bg/subtle 등)이 표의 둥근 바깥 테두리 선을 덮어 모서리에서 선이 끊겨 보였다.
+   칸 둥글기 = 표 둥글기 − 테두리 1px (피그마는 Table border 선이 칸 위에 있어 이 문제가 없다) */
+.table > :first-child > tr:first-child > :first-child { border-top-left-radius: calc(var(--radius-card) - 1px); }
+.table > :first-child > tr:first-child > :last-child { border-top-right-radius: calc(var(--radius-card) - 1px); }
+.table > :last-child > tr:last-child > :first-child { border-bottom-left-radius: calc(var(--radius-card) - 1px); }
+.table > :last-child > tr:last-child > :last-child { border-bottom-right-radius: calc(var(--radius-card) - 1px); }
 .table thead th { background: var(--color-bg-subtle); font-size: var(--font-size-heading-6); line-height: var(--font-line-height-heading-6); font-weight: var(--font-weight-bold); }
 .table tbody th { text-align: left; font-size: var(--font-size-body-2); line-height: var(--font-line-height-body-2); font-weight: var(--font-weight-medium); }
 .table .is-active { position: relative; background: var(--color-bg-brand-subtle); }
@@ -174,6 +193,12 @@ textarea.input { height: auto; min-height: 180px; padding-block: var(--spacing-m
 .chips { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); }
 .chip { display: inline-flex; align-items: center; height: 32px; padding-inline: var(--spacing-sm); border-radius: var(--radius-pill); border: 1px solid var(--color-border-strong); background: var(--color-bg-default); color: var(--color-text-secondary); font-size: var(--font-size-body-2); cursor: pointer; }
 .chip.is-active { background: var(--color-bg-brand); border-color: transparent; color: var(--color-text-on-brand); }
+/* 채움형 칩 — 피그마 Segment/32/Chip Variant=Filled (2026-12-07): 위아래 8 · 좌우 12 · body-2 14/22 → 높이 38 · 테두리 없음 · 알약 모양.
+   안 고른 칩 = bg/subtle + text/secondary, 고른 칩(.is-active) = 위 줄 그대로 bg/brand + text/on-brand, 쓸 수 없음 = text/disabled.
+   기본 .chip(높이 32 · 흰 바탕 · 회색 테두리)은 그대로 둔다 */
+.chip--filled { height: auto; padding: var(--spacing-xs) var(--spacing-sm); border: 0; background: var(--color-bg-subtle); line-height: var(--font-line-height-body-2); text-decoration: none; }
+.chip--filled.is-active { background: var(--color-bg-brand); color: var(--color-text-on-brand); }
+.chip--filled:disabled, .chip--filled[aria-disabled="true"] { color: var(--color-text-disabled); cursor: not-allowed; }
 
 /* ---------- 진행 바 ---------- */
 .progress { height: 8px; border-radius: var(--radius-pill); background: var(--color-bg-subtle); overflow: hidden; }
@@ -309,18 +334,49 @@ textarea.input { height: auto; min-height: 180px; padding-block: var(--spacing-m
 /* ---------- 탭 (피그마 Segment/48/Tab Item) ---------- */
 .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--color-border-default); }
 .tab {
-  display: inline-flex; flex-direction: column; align-items: center; padding: var(--spacing-sm) var(--spacing-md) 0; border: 0; background: transparent;
+  position: relative; display: inline-flex; flex-direction: column; align-items: center; padding: var(--spacing-sm) var(--spacing-md) calc(var(--spacing-sm) + 2px); border: 0; background: transparent;
   font-family: inherit; font-size: var(--font-size-body-1); line-height: var(--font-line-height-body-1); color: var(--color-text-secondary); cursor: pointer; white-space: nowrap;
 }
-.tab::after { content: ""; display: block; width: 100%; height: 2px; margin-top: var(--spacing-sm); background: transparent; border-radius: 1px; transition: background-color var(--motion-fast); }
-.tab.is-active, .tab[aria-selected="true"] { font-size: var(--font-size-label-1); line-height: var(--font-line-height-label-1); font-weight: var(--font-weight-bold); color: var(--color-text-brand); padding-top: calc(var(--spacing-sm) + 1.5px); }
+/* 아래 표시선(Indicator 2px)은 피그마처럼 탭 전체 폭(좌우 여백 포함) · 모서리 없음 (2026-12-07 — 전: 글자 영역 폭만 · 둥글기 1px). 탭 아래 여백 = 피그마 Inner 아래 12 + 표시선 2 */
+.tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: transparent; transition: background-color var(--motion-fast); }
+/* 선택된 탭도 글자 16(heading-6/Bold = body-1 크기 + 굵게) — 모든 상태 글자 크기 같음 (피그마 Tab Item Active, 2026-12-07 — 전: label-1 15 + 위 여백 1.5px 보정) */
+.tab.is-active, .tab[aria-selected="true"] { font-size: var(--font-size-heading-6); line-height: var(--font-line-height-heading-6); font-weight: var(--font-weight-bold); color: var(--color-text-brand); }
 .tab.is-active::after, .tab[aria-selected="true"]::after { background: var(--color-bg-brand); }
 .tab:disabled { color: var(--color-text-disabled); cursor: not-allowed; }
 
+/* ---------- 탭 메뉴 1~3단계 (피그마 Segment › Tab 메뉴 (1~3단계), 2026-12-07) ----------
+   1단계 .tabs .tab (Tab Item · 파란 밑줄) → 2단계 .tabs-sub .tab-sub (Segment/38/Tab Sub Item · 회색 바탕) → 3단계 .chips.chips--scroll .chip--outline (Segment/32/Chip Outline)
+   단계가 내려갈수록 작고 옅어진다. 세 단계를 .tab-menu 로 묶으면 2단계 회색 바탕 · 3단계 첫 칩 테두리가 1단계 글자 시작선(왼쪽 16)에 맞는다.
+   메뉴가 넘치면 줄을 바꾸지 않고 좌우로 밀기(스크롤바 숨김). 고른 탭은 el.scrollIntoView({ inline: 'nearest', block: 'nearest' }) 로 화면 안에 넣는다 */
+.tabs { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs > .tab { flex: none; }
+.tab-menu { display: flex; flex-direction: column; gap: var(--spacing-sm); }   /* 단계 사이 12 */
+.tab-menu > .tabs-sub { margin-inline: var(--spacing-md); }
+.tab-menu > .chips--scroll { padding-inline: var(--spacing-md); }   /* 칩 줄은 화면 끝까지 밀리고, 첫 칩만 16 안에서 시작 */
+.tabs-sub { display: flex; padding: var(--spacing-xxs); border-radius: var(--radius-sm); background: var(--color-bg-subtle); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.tabs-sub::-webkit-scrollbar { display: none; }
+.tab-sub {
+  flex: 1 0 0; padding: var(--spacing-xs) var(--spacing-sm); border: 0; border-radius: var(--radius-xs); background: transparent;
+  font-family: inherit; font-size: var(--font-size-body-2); line-height: var(--font-line-height-body-2); color: var(--color-text-secondary); white-space: nowrap; cursor: pointer; transition: background-color var(--motion-fast);
+}
+/* 2~4개 = 칸 너비 같게, 5개 이상 = 글자 폭 + 좌우로 밀기 */
+.tab-sub:first-child:nth-last-child(n+5), .tab-sub:first-child:nth-last-child(n+5) ~ .tab-sub { flex: none; }
+.tab-sub.is-active, .tab-sub[aria-selected="true"] { background: var(--color-bg-default); color: var(--color-text-strong); font-weight: var(--font-weight-bold); }
+.tab-sub:disabled { color: var(--color-text-disabled); cursor: not-allowed; }
+.chips--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.chips--scroll::-webkit-scrollbar { display: none; }
+.chips--scroll > .chip { flex: none; }
+/* 테두리형 칩 — 피그마 Segment/32/Chip Variant=Outline: 위아래 8 · 좌우 12 · body-2 14/22 → 높이 38(피그마 선은 안쪽이라 위아래 · 좌우 여백에서 1px 뺌) · 테두리 border/default · 고른 칩 = bg/brand-subtle + border/brand + text/brand */
+.chip--outline { height: auto; padding: calc(var(--spacing-xs) - 1px) calc(var(--spacing-sm) - 1px); border-color: var(--color-border-default); line-height: var(--font-line-height-body-2); white-space: nowrap; }
+.chip--outline.is-active { background: var(--color-bg-brand-subtle); border-color: var(--color-border-brand); color: var(--color-text-brand); }
+.chip--outline:disabled, .chip--outline[aria-disabled="true"] { color: var(--color-text-disabled); cursor: not-allowed; }
+
 /* ---------- 페이지네이션 (피그마 Segment/36/Pagination · Pagination/Page) ---------- */
+/* 칸 둥글기 radius/xs 4 (2026-12-10 — 피그마 칸이 옛 라이브러리 radius/md 6 에 묶여 있던 것을 로컬 radius/xs 로 다시 묶고 코드도 맞춤. 전: radius/md 12) */
 .pagination { display: inline-flex; align-items: center; gap: var(--spacing-xxs); }
 .pagination__page {
-  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: var(--radius-md); background: var(--color-bg-default);
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: var(--radius-xs); background: var(--color-bg-default);
   font-family: inherit; font-size: var(--font-size-body-2); line-height: var(--font-line-height-body-2); color: var(--color-text-secondary); cursor: pointer; text-decoration: none;
 }
 .pagination__page.is-active, .pagination__page[aria-current="page"] { background: var(--color-bg-brand); color: var(--color-text-on-brand); }
@@ -355,8 +411,10 @@ textarea.input { height: auto; min-height: 180px; padding-block: var(--spacing-m
 .accordion > summary:hover { color: var(--color-text-brand); }
 .accordion > summary:focus-visible { outline: 2px solid var(--color-border-brand); outline-offset: 2px; }
 .accordion[open] { padding-bottom: var(--spacing-md); }   /* 상자 아래 16 — 피그마 Open 변형의 아래 안쪽 여백. 바깥 여백(margin)이면 놓인 곳에 따라 밖으로 빠져나간다 */
+/* 본문 글 = 텍스트 스타일 body-3 (13/20 · Regular) — 2026-12-02 body-1(16/24) → body-3. 본문이 제목(heading-6 16)과 같은 크기라 약관 · 처리방침 같은 긴 내용이 제목보다 커 보였다 */
 .accordion__body {
   padding: var(--spacing-md);
   border-radius: var(--radius-sm); background: var(--color-bg-subtle);
-  font-size: var(--font-size-body-1); line-height: var(--font-line-height-body-1); color: var(--color-text-secondary);
+  font-size: var(--font-size-body-3); line-height: var(--font-line-height-body-3); letter-spacing: var(--font-letter-spacing-body-3); font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
 }

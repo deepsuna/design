@@ -23,7 +23,7 @@
     {
       "size": 24,
       "label": "24px UI 아이콘",
-      "count": 22
+      "count": 30
     },
     {
       "size": 32,
@@ -33,7 +33,7 @@
     {
       "size": 36,
       "label": "36px 아이콘",
-      "count": 1
+      "count": 3
     },
     {
       "size": 55,
@@ -1149,6 +1149,118 @@
       "file": "24/ic_arrow_g_right_24.svg"
     },
     {
+      "id": "4189:6",
+      "size": 24,
+      "name": "ic_bubble_c",
+      "figma": "Icon/24/ic_bubble · 컬러=c",
+      "set": "Icon/24/ic_bubble",
+      "variant": {
+        "크기": "24",
+        "컬러": "c"
+      },
+      "width": 24,
+      "height": 24,
+      "file": "24/ic_bubble_c_24.svg"
+    },
+    {
+      "id": "4189:11",
+      "size": 24,
+      "name": "ic_bubble_w",
+      "figma": "Icon/24/ic_bubble · 컬러=w",
+      "set": "Icon/24/ic_bubble",
+      "variant": {
+        "크기": "24",
+        "컬러": "w"
+      },
+      "width": 24,
+      "height": 24,
+      "file": "24/ic_bubble_w_24.svg"
+    },
+    {
+      "id": "4189:16",
+      "size": 24,
+      "name": "ic_bubble_g",
+      "figma": "Icon/24/ic_bubble · 컬러=g",
+      "set": "Icon/24/ic_bubble",
+      "variant": {
+        "크기": "24",
+        "컬러": "g"
+      },
+      "width": 24,
+      "height": 24,
+      "file": "24/ic_bubble_g_24.svg"
+    },
+    {
+      "id": "4193:3",
+      "size": 24,
+      "name": "ic_kakao_w",
+      "figma": "Icon/24/ic_kakao · 컬러=w",
+      "set": "Icon/24/ic_kakao",
+      "variant": {
+        "크기": "24",
+        "컬러": "w"
+      },
+      "width": 24,
+      "height": 24,
+      "file": "24/ic_kakao_w_24.svg"
+    },
+    {
+      "id": "4193:7",
+      "size": 24,
+      "name": "ic_kakao_c",
+      "figma": "Icon/24/ic_kakao · 컬러=c",
+      "set": "Icon/24/ic_kakao",
+      "variant": {
+        "크기": "24",
+        "컬러": "c"
+      },
+      "width": 24,
+      "height": 24,
+      "file": "24/ic_kakao_c_24.svg"
+    },
+    {
+      "id": "4197:3",
+      "size": 24,
+      "name": "ic_close_c",
+      "figma": "Icon/24/ic_close · 컬러=c",
+      "set": "Icon/24/ic_close",
+      "variant": {
+        "크기": "24",
+        "컬러": "c"
+      },
+      "width": 24,
+      "height": 24,
+      "file": "24/ic_close_c_24.svg"
+    },
+    {
+      "id": "4197:7",
+      "size": 24,
+      "name": "ic_close_w",
+      "figma": "Icon/24/ic_close · 컬러=w",
+      "set": "Icon/24/ic_close",
+      "variant": {
+        "크기": "24",
+        "컬러": "w"
+      },
+      "width": 24,
+      "height": 24,
+      "file": "24/ic_close_w_24.svg"
+    },
+    {
+      "id": "4197:11",
+      "size": 24,
+      "name": "ic_close_g",
+      "figma": "Icon/24/ic_close · 컬러=g",
+      "set": "Icon/24/ic_close",
+      "variant": {
+        "크기": "24",
+        "컬러": "g"
+      },
+      "width": 24,
+      "height": 24,
+      "file": "24/ic_close_g_24.svg"
+    },
+    {
       "id": "231:17081",
       "size": 32,
       "name": "ic_letter_b",
@@ -1191,6 +1303,34 @@
       "width": 36,
       "height": 36,
       "file": "36/ic_note_w_36.svg"
+    },
+    {
+      "id": "4110:2",
+      "size": 36,
+      "name": "ic_notice_brand",
+      "figma": "Icon/36/ic_notice · 컬러=brand",
+      "set": "Icon/36/ic_notice",
+      "variant": {
+        "크기": "36",
+        "컬러": "brand"
+      },
+      "width": 36,
+      "height": 36,
+      "file": "36/ic_notice_brand_36.svg"
+    },
+    {
+      "id": "4110:6",
+      "size": 36,
+      "name": "ic_notice_g",
+      "figma": "Icon/36/ic_notice · 컬러=g",
+      "set": "Icon/36/ic_notice",
+      "variant": {
+        "크기": "36",
+        "컬러": "g"
+      },
+      "width": 36,
+      "height": 36,
+      "file": "36/ic_notice_g_36.svg"
     },
     {
       "id": "985:7",
