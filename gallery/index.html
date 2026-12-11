@@ -2207,6 +2207,16 @@
 /* 클래스 없는 <a> 는 text/brand. 방문한 뒤에도 같은 색 — 브라우저 기본 파랑 · 보라 없음. :where 로 우선순위 0 → 부품 · 화면별 링크 색이 항상 이긴다 */
 :where(a:not([class])), :where(a:not([class])):visited { color: var(--color-text-brand); }
 
+/* ---------- 글자 줄바꿈 기본 (2026-12-11 디자인팀 — 반응형에서 뜻 중간에 줄이 넘어가지 않게) ---------- */
+/* ① 한글은 낱말(띄어쓰기) 단위로만 줄을 바꾼다 — 「드립니 / 다」 없음. 한 낱말이 칸보다 길 때(긴 주소 · 영문)만 그 낱말 안에서 넘긴다.
+   ② 제목은 줄 길이를 고르게(balance) — 두 줄이면 아래 줄에 한두 낱말만 남지 않게.
+   ③ 문단 · 목록 글은 마지막 줄에 낱말 하나만 홀로 남지 않게(pretty).
+   ④ 두 문장 이상인 가운데 정렬 안내문은 문구에 문장 끝 줄바꿈(\n)을 넣고 white-space: pre-line 으로 보인다 — CSS 로는 못 해서 문구에서.
+   :where 로 우선순위 0 — 부품 · 화면별 규칙이 항상 이긴다. 모르는 브라우저는 text-wrap 을 무시하고 전처럼 꺾는다 */
+:where(body) { word-break: keep-all; overflow-wrap: break-word; }
+:where(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
+:where(p, li, dd, dt, figcaption, blockquote, label, td, th) { text-wrap: pretty; }
+
 /* ---------- 버튼 ---------- */
 /* 버튼 hover 효과 없음 (2026-10-19) — 마우스를 올려도 색 · 밝기 · 움직임이 바뀌지 않는다. 버튼임은 손가락 모양 커서(cursor: pointer)로만 알린다 */
 .btn {
@@ -2222,6 +2232,8 @@
 .btn--point { background: var(--color-brand-accent); color: var(--color-text-on-point); }
 .btn--ghost { background: transparent; color: var(--color-text-brand); }
 .btn--ghost-gray { background: var(--color-bg-default); color: var(--color-text-tertiary); border-color: var(--color-text-label); }   /* 피그마 Button Variant=Ghost_gray: 흰 바탕 · 테두리 text/label · 글자 text/tertiary (2026-10-19 피그마에 맞춤 — 전엔 테두리 없는 투명) */
+.btn--tonal { background: var(--color-bg-brand-muted); color: var(--color-text-brand); }   /* 피그마 Button Variant=Tonal (2026-12-11): 하늘색 바탕 bg/brand-muted(blue/100) · 글자 text/brand · 테두리 없음 — 핵심 행동(Solid)과 구분되는 보조 포인트 버튼(예: 본문 속 [기사 바로보기 >]). 처음 bg/brand-subtle 은 글자가 너무 진해 보여 한 단계 진하게 */
+[data-theme="dark"] .btn--tonal { background: var(--color-bg-brand-subtle); }   /* 다크에서 bg/brand-muted(왓핀 blue/100) 위 text/brand(blue/400)는 글자가 묻힌다 → 다크는 bg/brand-subtle(navy/800) 유지 */
 .btn--text { height: auto; padding: 0; border: 0; background: transparent; color: var(--color-text-brand); font-size: var(--font-size-body-2); font-weight: var(--font-weight-medium); }   /* 피그마 Button Variant=Text: 테두리 없음 (투명 1px 도 빼야 글자 끝이 박스 끝과 같다) */
 /* 화살표 텍스트 버튼 (2026-10-19) — 글자 오른쪽에 Icon/16/ic_arrow_right. 모양만 마스크로 쓰고 글자색(currentColor)으로 칠한다 */
 .btn--arrow::after {
@@ -2244,6 +2256,7 @@
 .btn--secondary:disabled, .btn--secondary[aria-disabled="true"],
 .btn--ghost-gray:disabled, .btn--ghost-gray[aria-disabled="true"] { background: var(--color-bg-default); color: var(--color-text-disabled-subtle); border-color: var(--color-text-disabled-subtle); }
 .btn--text:disabled, .btn--text[aria-disabled="true"] { background: transparent; color: var(--color-text-disabled-subtle); }   /* 텍스트 버튼은 상자 없이 글자만 흐리게 — 피그마 Text 에는 Disabled 상태가 없어 Ghost 비활성 글자색을 따름 */
+.btn--tonal:disabled, .btn--tonal[aria-disabled="true"] { background: var(--color-bg-disabled); color: var(--color-text-disabled); }   /* 피그마 Tonal · Disabled: 바탕 bg/disabled · 글자 text/disabled (2026-12-11) */
 .btn--xs { height: var(--spacing-32); padding-inline: var(--spacing-xs); border-radius: var(--radius-control-small); font-size: var(--font-size-button-s); line-height: var(--font-line-height-button-s); }   /* 피그마 Button Size=S: 높이 32 · 좌우 8 · 둥글기 4 · 글자 button-s/Bold 14/20 (2026-12-10 — 머티리얼 XS 버튼(32)과 같은 글자. 전: label-1 15/21) */
 .btn--sm { height: 36px; padding-inline: var(--spacing-md); font-size: var(--font-size-body-2); }
 .btn--md { height: var(--control-height-sm); }   /* 피그마 Button Size=40: 높이 40 (control/height-sm) · 좌우 24 · 글자 16 Bold — 기본(48) 보다 한 단계 낮은 버튼 (2026-11-06) */
@@ -2292,7 +2305,7 @@
 /* ---------- 입력창 · 폼 ---------- */
 .field { display: flex; flex-direction: column; gap: var(--spacing-xs); }   /* 피그마 Input/Field: 라벨↔입력창↔도움말 8 (spacing/xs) */
 .field + .field { margin-top: var(--spacing-md); }   /* 폼 안 칸 사이 간격 — 모든 사이트 공통 */
-.field ~ .btn--block { margin-top: var(--spacing-lg); }   /* 마지막 입력칸 ↔ 제출 버튼 24 (피그마에 폼 화면이 없어 정한 값) */
+.field ~ .btn--block { margin-top: var(--spacing-xs); }   /* 마지막 입력칸 ↔ 버튼 8 (spacing/xs — 칸 안 라벨↔입력창↔도움말과 같은 간격). 2026-12-11 디자인팀 24 → 8 (24 는 피그마에 폼 화면이 없어 정했던 값) */
 .field__label { font-size: var(--font-size-label-1); line-height: var(--font-line-height-label-1); font-weight: var(--font-weight-bold); color: var(--color-text-strong); }
 .field__label .req { color: var(--color-text-brand); }   /* 피그마 Input/Field: 필수 표시 = text/brand */
 .input {
@@ -2618,6 +2631,34 @@ textarea.input { height: auto; min-height: 180px; padding-block: var(--spacing-m
   font-size: var(--font-size-body-3); line-height: var(--font-line-height-body-3); letter-spacing: var(--font-letter-spacing-body-3); font-weight: var(--font-weight-regular);
   color: var(--color-text-secondary);
 }
+
+/* ---------- 딤 — 준비 중 (피그마 3. Component › Dim, 4242:1652) — 2026-12-10 ----------
+   <div class="card is-dim">
+     <div inert>…카드 내용 · <button disabled>…</button></div>
+     <div class="dim" role="status"><span class="dim__icon" aria-hidden="true"></span><p class="dim__label">준비 중이에요</p></div>
+   </div>
+   아직 고를 수 없는 카드(준비 중)를 어두운 막으로 덮는다. 덮을 상자에 .is-dim, 그 안 맨 끝에 .dim.
+   막 = color/bg/dark 70% · 상자 전체를 덮음(테두리까지) · 둥글기는 상자와 같음(카드면 radius/card).
+   아이콘 = Icon/36/ic_notice 컬러=g 의 모양만 마스크로 쓰고 color/text/inverse(흰색)로 칠한다 (흰색 아이콘 파일은 없음).
+   글 = heading-6/Bold 16/24 · color/text/inverse · 아이콘 아래 12(spacing/sm) · 해요체 · 마침표 없음. 예: 준비 중이에요
+   막 아래 내용은 지우지 않는다 — 무엇이 준비 중인지 비쳐 보이게. 대신 내용 묶음에 inert 를 붙여 누르거나 탭으로 들어가지 못하게 하고, 버튼은 disabled(Button State=Disabled).
+   테두리가 있는 상자는 --dim-outset 에 테두리 두께를 적으면 막이 테두리까지 덮는다 (.card 는 1px 로 맞춰 둠). */
+.is-dim { position: relative; cursor: default; }
+.card.is-dim { --dim-outset: 1px; }
+.dim {
+  position: absolute; inset: calc(-1 * var(--dim-outset, 0px)); z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-sm);
+  padding: var(--spacing-md); border-radius: inherit;
+  background: color-mix(in srgb, var(--color-bg-dark) 70%, transparent);
+  font-family: var(--font-family-base); font-size: var(--font-size-heading-6); line-height: var(--font-line-height-heading-6); font-weight: var(--font-weight-bold);
+  color: var(--color-text-inverse); text-align: center; word-break: keep-all;
+}
+.dim__icon {
+  flex: none; width: 36px; height: 36px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'><circle cx='18' cy='18' r='16' stroke='black' stroke-width='2'/><rect x='16.75' y='9' width='2.5' height='11' rx='1.25' fill='black'/><circle cx='18' cy='25' r='1.5' fill='black'/></svg>") center / contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'><circle cx='18' cy='18' r='16' stroke='black' stroke-width='2'/><rect x='16.75' y='9' width='2.5' height='11' rx='1.25' fill='black'/><circle cx='18' cy='25' r='1.5' fill='black'/></svg>") center / contain no-repeat;
+}
+.dim__label, .dim > p { margin: 0; }
 
 /* ===== motion.css ===== */
 /* Motion — 공통 모션 값과 재사용 클래스. 손으로 관리하는 파일.
@@ -3005,7 +3046,7 @@ html:not([data-product="wattfin"]) [data-only-product="wattfin"] { display: none
 
   <div class="wf-shell g-icons">
     <section class="g-section">
-      <h2 class="text-heading-4">아이콘 · 로고</h2><p class="text-body-2 g-muted g-note">피그마 <a href="https://www.figma.com/design/tXPHUuCgrV3o1STFl7kcvI/?node-id=197-1838" target="_blank" rel="noreferrer">2. Element › Icon_Logo</a> 의 로고 59개와 <a href="https://www.figma.com/design/tXPHUuCgrV3o1STFl7kcvI/?node-id=180-1242" target="_blank" rel="noreferrer">Icon</a> 의 아이콘 393개(크기 11종). 원본은 피그마이고 <code>design-system/icons/</code> 는 내보낸 사본입니다.</p>
+      <h2 class="text-heading-4">아이콘 · 로고</h2><p class="text-body-2 g-muted g-note">피그마 <a href="https://www.figma.com/design/tXPHUuCgrV3o1STFl7kcvI/?node-id=197-1838" target="_blank" rel="noreferrer">2. Element › Icon_Logo</a> 의 로고 59개와 <a href="https://www.figma.com/design/tXPHUuCgrV3o1STFl7kcvI/?node-id=180-1242" target="_blank" rel="noreferrer">Icon</a> 의 아이콘 395개(크기 11종). 원본은 피그마이고 <code>design-system/icons/</code> 는 내보낸 사본입니다.</p>
       <div class="callout callout--info"><div><span class="callout__title">네이밍</span>Icon/크기/ic_16_고유명사_ 방향(up,down,right,left)_컬러(g=gray, b=black, c=color, 그외 특정 컬러값 영문 풀네임 표기(ex.yellow))</div></div>
       <div class="g-icon-bar">
         <input class="input g-icon-search" type="search" placeholder="이름으로 찾기 (예: arrow, check)" aria-label="아이콘 찾기">
@@ -3662,7 +3703,7 @@ html:not([data-product="wattfin"]) [data-only-product="wattfin"] { display: none
       </div>
     </section>
     <section class="g-section g-icon-sec" id="icon-24" style="--tile: 48px">
-      <h3 class="text-heading-5">24px UI 아이콘 <small class="text-body-2 g-muted">30개</small></h3>
+      <h3 class="text-heading-5">24px UI 아이콘 <small class="text-body-2 g-muted">32개</small></h3>
       <div class="g-icon-grid">
         <div class="g-icon" data-search="ic_mobilemenu_b icon/24/ic_mobilemenu_b ">
           <div class="g-icon__tile"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMgMThWMTZIMjFWMThIM1pNMyAxM1YxMUgyMVYxM0gzWk0zIDhWNkgyMVY4SDNaIiBmaWxsPSIjMTExMTExIi8+Cjwvc3ZnPgo=" width="24" height="24" alt="ic_mobilemenu_b" data-file="ic_mobilemenu_b_24"></div>
@@ -3812,6 +3853,16 @@ html:not([data-product="wattfin"]) [data-only-product="wattfin"] { display: none
         <div class="g-icon" data-search="ic_close_g icon/24/ic_close · 컬러=g ">
           <div class="g-icon__tile"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTYgNkwxOCAxOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzk5OTk5OSIvPgo8cGF0aCBkPSJNMTggNkw2IDE4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjOTk5OTk5Ii8+Cjwvc3ZnPgo=" width="24" height="24" alt="ic_close_g" data-file="ic_close_g_24"></div>
           <div class="g-icon__meta"><code class="g-icon__name">ic_<wbr>close_<wbr>g</code><span class="text-caption-2 g-muted">Icon/24/ic_close · 컬러=g</span><span class="text-caption-2 g-muted">24×24px</span></div>
+          <div class="g-icon__actions"><button class="btn btn--secondary btn--sm" data-dl="png">PNG 다운로드</button><button class="btn btn--secondary btn--sm" data-dl="svg">SVG 다운로드</button></div>
+        </div>
+        <div class="g-icon" data-search="ic_bell_g_off icon/24/ic_bell · 컬러=g, 상태=off ">
+          <div class="g-icon__tile"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTYuMDAwMDIgMTBDNi4wMDAwMiA4LjQwODcgNi42MzIxNyA2Ljg4MjU4IDcuNzU3MzggNS43NTczNkM4Ljg4MjYgNC42MzIxNCAxMC40MDg3IDQgMTIgNEMxMy41OTEzIDQgMTUuMTE3NCA0LjYzMjE0IDE2LjI0MjcgNS43NTczNkMxNy4zNjc5IDYuODgyNTggMTggOC40MDg3IDE4IDEwVjE0LjJMMTkuNiAxNi41QzE5LjY1MTkgMTYuNTg5OCAxOS42Nzk3IDE2LjY5MTUgMTkuNjgwNiAxNi43OTUyQzE5LjY4MTUgMTYuODk4OSAxOS42NTU0IDE3LjAwMSAxOS42MDUxIDE3LjA5MTdDMTkuNTU0NyAxNy4xODI0IDE5LjQ4MTcgMTcuMjU4NCAxOS4zOTMyIDE3LjMxMjRDMTkuMzA0NyAxNy4zNjY1IDE5LjIwMzcgMTcuMzk2NiAxOS4xIDE3LjRINC45MDAwMkM0Ljc5NjM3IDE3LjM5NjYgNC42OTUzNiAxNy4zNjY1IDQuNjA2ODUgMTcuMzEyNEM0LjUxODMzIDE3LjI1ODQgNC40NDUzMyAxNy4xODI0IDQuMzk0OTYgMTcuMDkxN0M0LjM0NDYgMTcuMDAxIDQuMzE4NTkgMTYuODk4OSA0LjMxOTQ4IDE2Ljc5NTJDNC4zMjAzNyAxNi42OTE1IDQuMzQ4MTIgMTYuNTg5OCA0LjQwMDAyIDE2LjVMNi4wMDAwMiAxNC4yVjEwWiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzY2NjY2NiIvPgo8cGF0aCBkPSJNOS44MDAwNSAxOS42QzkuOTg2NzQgMjAuMDI4MiAxMC4yOTQzIDIwLjM5MjYgMTAuNjg1MSAyMC42NDg1QzExLjA3NTkgMjAuOTA0NSAxMS41MzI5IDIxLjA0MDggMTIgMjEuMDQwOEMxMi40NjcyIDIxLjA0MDggMTIuOTI0MiAyMC45MDQ1IDEzLjMxNSAyMC42NDg1QzEzLjcwNTggMjAuMzkyNiAxNC4wMTM0IDIwLjAyODIgMTQuMiAxOS42IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2U9IiM2NjY2NjYiLz4KPC9zdmc+Cg==" width="24" height="24" alt="ic_bell_g_off" data-file="ic_bell_g_off_24"></div>
+          <div class="g-icon__meta"><code class="g-icon__name">ic_<wbr>bell_<wbr>g_<wbr>off</code><span class="text-caption-2 g-muted">Icon/24/ic_bell · 컬러=g, 상태=off</span><span class="text-caption-2 g-muted">24×24px</span></div>
+          <div class="g-icon__actions"><button class="btn btn--secondary btn--sm" data-dl="png">PNG 다운로드</button><button class="btn btn--secondary btn--sm" data-dl="svg">SVG 다운로드</button></div>
+        </div>
+        <div class="g-icon" data-search="ic_bell_g_on icon/24/ic_bell · 컬러=g, 상태=on ">
+          <div class="g-icon__tile"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTYuMDAwMDIgMTBDNi4wMDAwMiA4LjQwODcgNi42MzIxNyA2Ljg4MjU4IDcuNzU3MzggNS43NTczNkM4Ljg4MjYgNC42MzIxNCAxMC40MDg3IDQgMTIgNEMxMy41OTEzIDQgMTUuMTE3NCA0LjYzMjE0IDE2LjI0MjcgNS43NTczNkMxNy4zNjc5IDYuODgyNTggMTggOC40MDg3IDE4IDEwVjE0LjJMMTkuNiAxNi41QzE5LjY1MTkgMTYuNTg5OCAxOS42Nzk3IDE2LjY5MTUgMTkuNjgwNiAxNi43OTUyQzE5LjY4MTUgMTYuODk4OSAxOS42NTU0IDE3LjAwMSAxOS42MDUxIDE3LjA5MTdDMTkuNTU0NyAxNy4xODI0IDE5LjQ4MTcgMTcuMjU4NCAxOS4zOTMyIDE3LjMxMjRDMTkuMzA0NyAxNy4zNjY1IDE5LjIwMzcgMTcuMzk2NiAxOS4xIDE3LjRINC45MDAwMkM0Ljc5NjM3IDE3LjM5NjYgNC42OTUzNiAxNy4zNjY1IDQuNjA2ODUgMTcuMzEyNEM0LjUxODMzIDE3LjI1ODQgNC40NDUzMyAxNy4xODI0IDQuMzk0OTYgMTcuMDkxN0M0LjM0NDYgMTcuMDAxIDQuMzE4NTkgMTYuODk4OSA0LjMxOTQ4IDE2Ljc5NTJDNC4zMjAzNyAxNi42OTE1IDQuMzQ4MTIgMTYuNTg5OCA0LjQwMDAyIDE2LjVMNi4wMDAwMiAxNC4yVjEwWiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzY2NjY2NiIvPgo8cGF0aCBkPSJNOS44MDAwNSAxOS42QzkuOTg2NzQgMjAuMDI4MiAxMC4yOTQzIDIwLjM5MjYgMTAuNjg1MSAyMC42NDg1QzExLjA3NTkgMjAuOTA0NSAxMS41MzI5IDIxLjA0MDggMTIgMjEuMDQwOEMxMi40NjcyIDIxLjA0MDggMTIuOTI0MiAyMC45MDQ1IDEzLjMxNSAyMC42NDg1QzEzLjcwNTggMjAuMzkyNiAxNC4wMTM0IDIwLjAyODIgMTQuMiAxOS42IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2U9IiM2NjY2NjYiLz4KPGNpcmNsZSBjeD0iMjEiIGN5PSIzIiByPSIzIiBmaWxsPSIjRkYxQzU4Ii8+Cjwvc3ZnPgo=" width="24" height="24" alt="ic_bell_g_on" data-file="ic_bell_g_on_24"></div>
+          <div class="g-icon__meta"><code class="g-icon__name">ic_<wbr>bell_<wbr>g_<wbr>on</code><span class="text-caption-2 g-muted">Icon/24/ic_bell · 컬러=g, 상태=on</span><span class="text-caption-2 g-muted">24×24px</span></div>
           <div class="g-icon__actions"><button class="btn btn--secondary btn--sm" data-dl="png">PNG 다운로드</button><button class="btn btn--secondary btn--sm" data-dl="svg">SVG 다운로드</button></div>
         </div>
       </div>
@@ -5405,7 +5456,7 @@ html:not([data-product="wattfin"]) [data-only-product="wattfin"] { display: none
         <tr><th>층</th><th>상태</th><th>내용</th><th>원본 → 코드</th></tr>
         <tr><td><b>1 Theme</b></td><td><span class="badge badge--primary">갤러리 완료</span></td><td>컬러 · 컬러 토큰(Primitives / Brand / Format / Theme) · 폰트 · 간격 · 라운드 · 그림자 · 레이아웃</td><td>피그마 변수 → <code>tokens.json</code> → <code>dist/*.css</code></td></tr>
         <tr><td><b>2 Element</b></td><td><span class="badge badge--primary">갤러리 완료</span></td><td>아이콘(16~120px) · 로고(솔라리스 · 솔라리스 협동조합 · 딥리뉴어블스 · 왓핀) · 협력사 로고 26개 · 이미지(비트맵 PNG)</td><td>피그마 2 Element › Icon · Icon_Logo → <code>icons/</code>(SVG · icons.json · logos.json) → 갤러리 '아이콘' 보기(PNG · SVG 다운로드) · Image → <code>images/</code>(PNG 1x · 2x · images.json)</td></tr>
-        <tr><td><b>3 Component</b></td><td><span class="badge badge--primary">갤러리 완료</span></td><td>버튼 · 카드 · 입력창 · 체크 · 라디오 · 스위치 · 칩 · 배지 · CTA · 휴대폰 · 날짜 · 선택 상자 · 세그먼트 · 탭 · 페이지네이션 · 아코디언 · 표</td><td>피그마 3 Component → <code>components.css</code></td></tr>
+        <tr><td><b>3 Component</b></td><td><span class="badge badge--primary">갤러리 완료</span></td><td>버튼 · 카드 · 입력창 · 체크 · 라디오 · 스위치 · 칩 · 배지 · CTA · 휴대폰 · 날짜 · 선택 상자 · 세그먼트 · 탭 · 페이지네이션 · 아코디언 · 표 · 딤(준비 중)</td><td>피그마 3 Component → <code>components.css</code></td></tr>
       </table></div>
     </section>
     <section class="g-section">
@@ -5659,6 +5710,11 @@ design/design-system 에서 아래 4개를 이 프로젝트에 복사해서 연�
         <tr class="g-hist-row" data-products="common" data-formats="homepage"><td class="g-hist-date">2026-12-10</td><td class="g-hist-type"><span class="badge badge--primary">수정</span></td><td class="g-hist-text">페이지 번호(페이지네이션) 칸 모서리 둥글기를 4로 맞춤(전: 피그마 6 · 홈페이지 코드 12). 피그마 부품이 옛 라이브러리 값에 묶여 있던 것을 이 파일의 값으로 다시 묶음. 세 프로덕트 공통</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">홈페이지</span></div></td></tr>
         <tr class="g-hist-row" data-products="common" data-formats="homepage"><td class="g-hist-date">2026-12-10</td><td class="g-hist-type"><span class="badge badge--primary">수정</span></td><td class="g-hist-text">버튼 Size=S(높이 32) 글자를 15/21 → 14/20 으로 — 머티리얼 XS 버튼(32 · 글자 14/20)과 같게. 피그마 Format 변수 font/size/button-s · font/line-height/button-s(= 14 · 20) 와 글자 스타일 button-s/Bold 를 새로 만들어 Solid · Ghost · Ghost_gray Size=S 10개와 Input/Inner 안 작은 버튼에 적용(높이 32 · 좌우 8 · 아이콘 16 · 둥글기 4 그대로). label-1(15/21)은 입력창 라벨 등에 그대로. 코드 .btn--xs = button-s</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">홈페이지</span></div></td></tr>
         <tr class="g-hist-row" data-products="common" data-formats="homepage ppt sns"><td class="g-hist-date">2026-12-10</td><td class="g-hist-type"><span class="badge badge--success">추가</span></td><td class="g-hist-text">tokens.json 하나만 가져가도 쓸 수 있게 파일 안에 사용법($usage)과 부품 규격($components)을 넣음 — 맨 위에 "쓰기 전에 어느 프로덕트 · 어느 포맷인지 먼저 물어볼 것"(세 프로덕트 값이 한 파일에 있어 섞이지 않게), 읽는 법 · 규칙 · 진행 현황 · 아이콘/갤러리 주소. 맨 아래에 layout · components · motion CSS 원문. 값(피그마 변수)은 그대로이고 두 칸은 빌드가 자동으로 채움</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">홈페이지</span><span class="g-tag g-tag--format">undefined</span><span class="g-tag g-tag--format">SNS광고</span></div></td></tr>
+        <tr class="g-hist-row" data-products="common" data-formats="homepage"><td class="g-hist-date">2026-12-10</td><td class="g-hist-type"><span class="badge badge--success">추가</span></td><td class="g-hist-text">부품 딤(준비 중) — 아직 고를 수 없는 카드를 어두운 막으로 덮는 규칙. 막 bg/dark 70%(상자 테두리까지 · 둥글기는 상자와 같음) · 가운데 Icon/36/ic_notice 를 흰색(text/inverse)으로 · 그 아래 12 에 16/24 Bold 글(해요체 · 마침표 없음, 예: 준비 중이에요). 막 아래 내용은 지우지 않고 누를 수 없게만 함(버튼 Disabled). 피그마 3. Component › Dim 과 같은 규칙을 components.css(.is-dim · .dim)와 갤러리 6-4 에 넣음. 솔라리스 홈페이지의 준비 중 상품 카드 · 계산기에서 먼저 씀</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">홈페이지</span></div></td></tr>
+        <tr class="g-hist-row" data-products="common" data-formats="homepage"><td class="g-hist-date">2026-12-11</td><td class="g-hist-type"><span class="badge badge--success">추가</span></td><td class="g-hist-text">알림 종 아이콘(24): 종만 / 오른쪽 위 빨간 점(새 개인 알림이 있을 때) 두 가지. 선은 얇은 회색, 점은 오류 빨강. 왓핀 머리 메뉴 오른쪽에 씀 — PC 는 로그인 · 회원가입 버튼 오른쪽, 모바일은 삼선 왼쪽(삼선과 같은 크기). 로그인한 회원에게만 보임</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">홈페이지</span></div></td></tr>
+        <tr class="g-hist-row" data-products="common" data-formats="homepage"><td class="g-hist-date">2026-12-11</td><td class="g-hist-type"><span class="badge badge--success">추가</span></td><td class="g-hist-text">버튼 Tonal(하늘색 바탕 버튼) 추가: 바탕 bg/brand-muted · 글자 text/brand · 테두리 없음. 화면의 핵심 버튼(Solid)과 구분되는 보조 포인트 버튼 — 본문 속 링크에 씀(예: 보도자료 본문 아래 [기사 바로보기 >] = Size=S · 화살표 오른쪽). 다크 모드에서는 글자가 바탕에 묻혀 바탕만 bg/brand-subtle. 쓸 수 없음은 bg/disabled · text/disabled</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">홈페이지</span></div></td></tr>
+        <tr class="g-hist-row" data-products="common" data-formats="homepage"><td class="g-hist-date">2026-12-11</td><td class="g-hist-type"><span class="badge badge--primary">수정</span></td><td class="g-hist-text">입력창 ↔ 버튼 간격 24 → 8(spacing/xs): 마지막 입력칸 바로 아래 버튼(제출 · [인증 코드 받기] · [확인] 등)은 입력칸에 8 로 붙임 — 칸 안 라벨 ↔ 입력창 ↔ 도움말 간격과 같음. 전 24 는 피그마에 폼 화면이 없어 코드에서 정했던 값</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">홈페이지</span></div></td></tr>
+        <tr class="g-hist-row" data-products="common" data-formats="homepage"><td class="g-hist-date">2026-12-11</td><td class="g-hist-type"><span class="badge badge--success">추가</span></td><td class="g-hist-text">글자 줄바꿈 규칙: ① 한글은 낱말(띄어쓰기) 단위로만 줄을 바꿈 — 한 낱말이 칸보다 길 때(긴 주소 · 영문)만 그 안에서 넘김 ② 제목은 두 줄이 되면 줄 길이를 고르게 ③ 문단 끝 줄에 낱말 하나만 홀로 남지 않게 ④ 두 문장 이상인 가운데 정렬 안내문은 문장 끝에서 줄바꿈. 반응형에서 뜻 중간에 줄이 넘어가지 않게</td><td class="g-hist-tagcell"><div class="g-hist-tags"><span class="g-tag">공통</span><span class="g-tag g-tag--format">홈페이지</span></div></td></tr>
       </table></div>
     </section>
     <section class="g-section">
@@ -5880,6 +5936,25 @@ design/design-system 에서 아래 4개를 이 프로젝트에 복사해서 연�
         <details class="accordion"><summary>내 돈은 어디에 쓰이나요?</summary><div class="accordion__body">투자금은 조합 명의 계좌로 입금되어 연결된 지붕 발전소에 사용됩니다.</div></details>
         <details class="accordion" open><summary>이자는 어떻게 지급되나요?</summary><div class="accordion__body">매월 정해진 날, 세금을 원천징수한 세후 금액이 등록 계좌로 입금됩니다.</div></details>
         <details class="accordion"><summary>위험 안내</summary><div class="accordion__body">수익률은 목표치이며 변동될 수 있습니다. 원금 손실이 발생할 수 있습니다.</div></details>
+      </div>
+    </section>
+
+    <section class="g-section">
+      <h2 class="text-heading-4">6-4. 딤 (준비 중)</h2><p class="text-body-2 g-muted g-note">.is-dim &gt; .dim &gt; .dim__icon + .dim__label (피그마 <a href="https://www.figma.com/design/tXPHUuCgrV3o1STFl7kcvI/?node-id=4242-1652" target="_blank" rel="noreferrer">3. Component › Dim</a>). 아직 고를 수 없는 카드를 막으로 덮는다 — 막 bg/dark 70%(테두리까지 · 둥글기는 상자와 같음) · Icon/36/ic_notice 를 text/inverse 로 · 아이콘 아래 12 에 heading-6/Bold 16/24 글(해요체 · 마침표 없음). 막 아래 내용은 지우지 않고 <code>inert</code> 로 못 누르게 · 버튼은 disabled</p>
+      <div class="wf-section--subtle" style="padding:var(--spacing-lg); border-radius:var(--radius-md)">
+        <div class="g-grid-3">
+          <div class="card is-dim">
+            <div inert>
+              <div class="card__title">발전소 렌트</div><p class="card__desc">나눠 내고 갖는 내 발전소</p>
+              <button class="btn btn--primary btn--block" style="margin-top:var(--spacing-md)" disabled>이 상품으로 상담받기</button>
+            </div>
+            <div class="dim" role="status"><span class="dim__icon" aria-hidden="true"></span><p class="dim__label">준비 중이에요</p></div>
+          </div>
+          <div class="card">
+            <div class="card__title">지붕 임대</div><p class="card__desc">비교 — 고를 수 있는 카드(막 없음)</p>
+            <button class="btn btn--primary btn--block" style="margin-top:var(--spacing-md)">이 상품으로 상담받기</button>
+          </div>
+        </div>
       </div>
     </section>
 

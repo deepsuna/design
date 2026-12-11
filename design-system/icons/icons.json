@@ -23,7 +23,7 @@
     {
       "size": 24,
       "label": "24px UI 아이콘",
-      "count": 30
+      "count": 32
     },
     {
       "size": 32,
@@ -1259,6 +1259,36 @@
       "width": 24,
       "height": 24,
       "file": "24/ic_close_g_24.svg"
+    },
+    {
+      "id": "4279:2",
+      "size": 24,
+      "name": "ic_bell_g_off",
+      "figma": "Icon/24/ic_bell · 컬러=g, 상태=off",
+      "set": "Icon/24/ic_bell",
+      "variant": {
+        "크기": "24",
+        "컬러": "g",
+        "상태": "off"
+      },
+      "width": 24,
+      "height": 24,
+      "file": "24/ic_bell_g_off_24.svg"
+    },
+    {
+      "id": "4279:6",
+      "size": 24,
+      "name": "ic_bell_g_on",
+      "figma": "Icon/24/ic_bell · 컬러=g, 상태=on",
+      "set": "Icon/24/ic_bell",
+      "variant": {
+        "크기": "24",
+        "컬러": "g",
+        "상태": "on"
+      },
+      "width": 24,
+      "height": 24,
+      "file": "24/ic_bell_g_on_24.svg"
     },
     {
       "id": "231:17081",

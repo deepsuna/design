@@ -832,6 +832,25 @@ ${CALLOUT_USES.map((u) => `      <div class="g-grid-2" id="callout-plain-${u.pro
     </section>
 
     <section class="g-section">
+      <h2 class="text-heading-4">6-4. 딤 (준비 중)</h2><p class="text-body-2 g-muted g-note">.is-dim &gt; .dim &gt; .dim__icon + .dim__label (피그마 <a href="${figmaNode('dim')}" target="_blank" rel="noreferrer">3. Component › Dim</a>). 아직 고를 수 없는 카드를 막으로 덮는다 — 막 bg/dark 70%(테두리까지 · 둥글기는 상자와 같음) · Icon/36/ic_notice 를 text/inverse 로 · 아이콘 아래 12 에 heading-6/Bold 16/24 글(해요체 · 마침표 없음). 막 아래 내용은 지우지 않고 <code>inert</code> 로 못 누르게 · 버튼은 disabled</p>
+      <div class="wf-section--subtle" style="padding:var(--spacing-lg); border-radius:var(--radius-md)">
+        <div class="g-grid-3">
+          <div class="card is-dim">
+            <div inert>
+              <div class="card__title">발전소 렌트</div><p class="card__desc">나눠 내고 갖는 내 발전소</p>
+              <button class="btn btn--primary btn--block" style="margin-top:var(--spacing-md)" disabled>이 상품으로 상담받기</button>
+            </div>
+            <div class="dim" role="status"><span class="dim__icon" aria-hidden="true"></span><p class="dim__label">준비 중이에요</p></div>
+          </div>
+          <div class="card">
+            <div class="card__title">지붕 임대</div><p class="card__desc">비교 — 고를 수 있는 카드(막 없음)</p>
+            <button class="btn btn--primary btn--block" style="margin-top:var(--spacing-md)">이 상품으로 상담받기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-section">
       <h2 class="text-heading-4">7. 모션</h2><p class="text-body-2 g-noted g-muted g-note">.reveal (스크롤 등장) · .hover-lift · 시간/곡선은 motion.css 변수</p>
       <div class="g-grid-3">
         <div class="card reveal is-visible hover-lift"><div class="card__title">hover-lift</div><p class="card__desc">마우스를 올리면 살짝 떠오름</p></div>
